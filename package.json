@@ -1,0 +1,27 @@
+{
+  "name": "gumroad-agent-factory",
+  "version": "2.0.0",
+  "description": "Autonomous 26-agent Gumroad product factory — research, build, brand, publish, market, iterate",
+  "scripts": {
+    "factory": "node scripts/run-factory.js",
+    "weekly": "node scripts/run-factory.js --weekly",
+    "dry-run": "node scripts/run-factory.js --dry-run",
+    "analytics": "node scripts/analytics.js",
+    "finance": "node scripts/finance.js",
+    "publish": "node scripts/publish.js",
+    "templates": "node scripts/run-factory.js --stream templates",
+    "planners": "node scripts/run-factory.js --stream planners",
+    "prompts": "node scripts/run-factory.js --stream prompts",
+    "art": "node scripts/run-factory.js --stream art",
+    "ebooks": "node scripts/run-factory.js --stream ebooks"
+  },
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "dotenv": "^16.4.5",
+    "form-data": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
