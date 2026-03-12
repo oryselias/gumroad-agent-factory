@@ -1,0 +1,56 @@
+{
+  "title": "Tattoo Artist Portfolio Template — Go Live Today",
+  "tagline": "Stop paying Wix $29/month. Buy once, own it forever, and look better than artists charging twice your rate.",
+  "description": "You're spending $348 a year on a generic template that doesn't even match your aesthetic. That's real money leaving your pocket every year — money that doesn't buy you anything better than what you had last year.\n\nVoid Ink is a single-file HTML portfolio built specifically for independent tattoo artists. Dark, gallery-quality, and unapologetically yours. You buy it once for $59. You host it for $10 a year. You own it forever — no platform can raise your rate, kill your account, or water down your design.\n\nWHAT YOU GET:\n\n- 9-item masonry gallery with style-filter buttons and hover overlays that make your work the whole page\n- Built-in Calendly booking zone — clients see your calendar and book without texting you\n- Mobile-first layout tested at 375px, 768px, and 1440px (60% of tattoo research happens on phones)\n- One CSS variables block at the top — change your colors, fonts, and spacing in under 5 minutes\n- Sticky navigation, hero, bio, services and pricing, testimonials, and footer in one clean file\n- Scroll-reveal animations and a custom cursor that respects reduced-motion settings\n- Step-by-step README so you're live the same day, even if you've never touched HTML\n\nLicense: Personal and Commercial Use — use this template for your own studio or client projects without restriction.\n\n30-day money-back guarantee included with all purchases. If it's not right for you, you get a full refund.\n\nBuy it. Customize it. Own it. Your work deserves a home that looks as good as the work itself.",
+  "feature_bullets": [
+    "Replace Wix or Squarespace so you stop paying $348/year for a site you don't own",
+    "Showcase your portfolio in a masonry gallery with style filters so clients find the work that's relevant to them",
+    "Embed your Calendly booking calendar so clients book appointments without texting you availability",
+    "Launch the same day you buy so you're not losing clients to artists with a better online presence",
+    "Customize colors, fonts, and spacing in one CSS block so your site matches your brand in under 5 minutes",
+    "Present a mobile-first site at every screen size so the 60% of clients browsing on phones see your best work",
+    "Own the file outright so no platform change, fee hike, or account ban can take your site down",
+    "Follow the included README so you go live with confidence even if you've never edited HTML before"
+  ],
+  "faq": [
+    {
+      "q": "Do I need to know how to code?",
+      "a": "No. Every section has plain-English comments telling you exactly what to change and what to put there. All you need is a text editor (Notepad works) and a place to upload one file. GitHub Pages and Netlify both offer free hosting tiers. Most buyers are live within an hour."
+    },
+    {
+      "q": "Is this actually cheaper than Wix or Squarespace?",
+      "a": "Yes. Wix costs $29/month — that's $1,044 over three years. Squarespace runs $16-$33/month. Void Ink is $59 once, plus roughly $10/year for hosting if you want a custom domain. Over three years, you spend $89 instead of $1,044. That's $485-$955 back in your pocket."
+    },
+    {
+      "q": "Can I use this for my whole studio, not just my personal portfolio?",
+      "a": "Yes. The services and pricing section supports multiple artists and style categories, and nothing in the template is locked to a single artist name. You can adapt it for a 1-3 artist studio without any structural changes — just update the text, swap in the photos, and you're done."
+    }
+  ],
+  "tags": [
+    "tattoo-template",
+    "website-template",
+    "portfolio-template",
+    "dark-theme",
+    "booking-integration",
+    "html-css",
+    "one-time-purchase",
+    "artist-portfolio",
+    "professional-website",
+    "mobile-responsive"
+  ],
+  "thumbnail_text": "Own your portfolio forever",
+  "price": 59,
+  "stream": "templates",
+  "niche": "tattoo-artist-portfolio",
+  "file_extension": ".html",
+  "whats_included": [
+    "Single-file HTML template (void-ink-portfolio.html) — all CSS and JS inline, no build step required",
+    "9-item masonry portfolio gallery with hover overlays and style-filter buttons",
+    "Sticky navigation, hero section, about/bio, services & pricing, testimonials, booking CTA, and footer",
+    "Calendly booking embed placeholder with drop-in instructions",
+    "CSS custom properties block for instant rebranding (colors, fonts, spacing)",
+    "Mobile responsive at 375px, 768px, and 1440px breakpoints",
+    "Scroll-reveal animations and custom cursor (desktop) that respect prefers-reduced-motion",
+    "Buyer README with step-by-step customisation guide and deployment instructions"
+  ]
+}

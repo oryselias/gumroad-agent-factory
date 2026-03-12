@@ -1,0 +1,2021 @@
+<!-- TEMPLATE: VOID INK by YourBrand — replace VOID INK throughout -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- REPLACE: page title and SEO meta -->
+  <title>Void Ink Studio — Tattoo Artist Portfolio</title>
+  <meta name="description" content="Professional tattoo artist portfolio. Custom work, fine line, blackwork, and traditional. Book your consultation today." />
+
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Edit these to rebrand instantly
+       ============================================================ */
+    :root {
+      /* Core palette (from design spec) */
+      --primary:    #0F0F0F;   /* Deep charcoal black — gallery wall */
+      --accent:     #D4AF37;   /* Muted gold — CTAs, highlights      */
+      --neutral:    #E8E8E8;   /* Off-white — body text, borders      */
+
+      /* Derived variants */
+      --bg:         #0F0F0F;   /* Page background                     */
+      --bg-alt:     #1A1A1A;   /* Elevated sections, card backgrounds */
+      --warm-white: #2A2A2A;   /* Card surfaces, modals               */
+
+      /* Text */
+      --text-primary:   #E8E8E8;
+      --text-secondary: #9A9A9A;
+      --text-accent:    #D4AF37;
+
+      /* Typography */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', Helvetica, sans-serif;
+
+      /* Type scale */
+      --size-hero:  5rem;      /* 80px  */
+      --size-h2:    3rem;      /* 48px  */
+      --size-h3:    1.6rem;    /* 25.6px */
+      --size-body:  0.95rem;   /* 15.2px */
+      --size-meta:  0.85rem;   /* 13.6px */
+
+      /* Spacing */
+      --section-pad-v: 80px;
+      --section-pad-h: 40px;
+      --grid-gap:      24px;
+      --ui-gap:        16px;
+      --max-width:     1200px;
+
+      /* Borders / Radius */
+      --radius:        0px;    /* Sharp corners — gallery aesthetic */
+      --border:        1px solid rgba(232, 232, 232, 0.12);
+
+      /* Motion */
+      --transition-fast:   200ms ease-out;
+      --transition-normal: 400ms ease-out;
+      --transition-slow:   600ms ease-out;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--size-body);
+      font-weight: 400;
+      line-height: 1.7;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover { color: var(--accent); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ul { list-style: none; }
+
+    /* ============================================================
+       CUSTOM CURSOR (desktop only)
+       ============================================================ */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      transition: opacity var(--transition-fast);
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      transition: transform 120ms ease-out, width var(--transition-fast), height var(--transition-fast);
+    }
+
+    body.cursor-hover .cursor-ring {
+      width: 52px;
+      height: 52px;
+    }
+
+    @media (max-width: 1023px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL — base state
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--transition-normal), transform var(--transition-normal);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-fade {
+      opacity: 0;
+      transition: opacity var(--transition-slow);
+    }
+
+    .reveal-fade.visible {
+      opacity: 1;
+    }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.10s; }
+    .delay-2 { transition-delay: 0.20s; }
+    .delay-3 { transition-delay: 0.30s; }
+    .delay-4 { transition-delay: 0.40s; }
+    .delay-5 { transition-delay: 0.50s; }
+    .delay-6 { transition-delay: 0.60s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-fade {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ============================================================
+       UTILITY
+       ============================================================ */
+    .container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--section-pad-h);
+    }
+
+    .section {
+      padding-block: var(--section-pad-v);
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--size-h2);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .section-subtitle {
+      font-size: var(--size-body);
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: var(--size-meta);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--neutral);
+      color: var(--bg);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--neutral);
+      border: 1px solid rgba(232, 232, 232, 0.4);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--neutral);
+      color: var(--bg);
+    }
+
+    /* Gradient image placeholders */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px var(--section-pad-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 300ms ease, padding 300ms ease, border-bottom 300ms ease;
+    }
+
+    .nav.scrolled {
+      background-color: rgba(15, 15, 15, 0.97);
+      padding-block: 14px;
+      border-bottom: var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      font-size: var(--size-meta);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      background-color: var(--accent);
+      color: var(--bg) !important;
+      transition: background-color var(--transition-fast) !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--neutral) !important;
+    }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background-color: var(--neutral);
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile nav drawer */
+    .nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--bg);
+      z-index: 999;
+      padding: 100px var(--section-pad-h) 40px;
+      transform: translateX(100%);
+      transition: transform 300ms ease;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .nav-drawer a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 400;
+      padding-block: 16px;
+      border-bottom: var(--border);
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 80px;
+      padding-inline: var(--section-pad-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* REPLACE: hero background image */
+      background: linear-gradient(
+        160deg,
+        #0F0F0F 0%,
+        #1A1219 30%,
+        #0F0F0F 55%,
+        #1C1410 80%,
+        #0F0F0F 100%
+      );
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 70% 40%, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, var(--size-hero));
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--text-primary);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--ui-gap);
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      right: var(--section-pad-h);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: var(--size-meta);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      z-index: 1;
+    }
+
+    .hero-scroll-line {
+      width: 48px;
+      height: 1px;
+      background-color: var(--accent);
+    }
+
+    /* ============================================================
+       STATS BAR
+       ============================================================ */
+    .stats-bar {
+      background-color: var(--accent);
+      padding: 20px var(--section-pad-h);
+    }
+
+    .stats-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--bg);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(15, 15, 15, 0.65);
+    }
+
+    /* ============================================================
+       PORTFOLIO / GALLERY
+       ============================================================ */
+    .portfolio {
+      /* inherits .section */
+    }
+
+    .portfolio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .portfolio-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 1px solid rgba(232, 232, 232, 0.2);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    /* Masonry-style grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: var(--grid-gap);
+    }
+
+    /* Featured pieces span 2 rows */
+    .portfolio-item--tall {
+      grid-row: span 2;
+    }
+
+    .portfolio-item--wide {
+      grid-column: span 2;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .portfolio-item:hover .portfolio-img {
+      transform: scale(1.04);
+      filter: brightness(1.12);
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .portfolio-img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: block;
+      transition: transform 400ms ease, filter 400ms ease;
+      object-fit: cover;
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,15,15,0.92) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .portfolio-overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .portfolio-overlay-tag {
+      font-size: var(--size-meta);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* CSS gradient placeholders for portfolio images */
+    .grad-1 { background: linear-gradient(135deg, #1C1C1C 0%, #2D2D2D 40%, #1A1A1A 100%); }
+    .grad-2 { background: linear-gradient(160deg, #1F1A14 0%, #2E2416 50%, #181410 100%); }
+    .grad-3 { background: linear-gradient(120deg, #111118 0%, #1C1C28 50%, #12121A 100%); }
+    .grad-4 { background: linear-gradient(140deg, #1A1210 0%, #2A1E15 50%, #191110 100%); }
+    .grad-5 { background: linear-gradient(150deg, #131313 0%, #222222 50%, #141414 100%); }
+    .grad-6 { background: linear-gradient(130deg, #121A12 0%, #1A2419 50%, #111811 100%); }
+    .grad-7 { background: linear-gradient(145deg, #1A1515 0%, #281F1F 50%, #181212 100%); }
+    .grad-8 { background: linear-gradient(155deg, #131313 0%, #1F1F2A 50%, #121218 100%); }
+    .grad-9 { background: linear-gradient(125deg, #1C1C1A 0%, #2A2A25 50%, #191917 100%); }
+
+    /* ============================================================
+       ABOUT / ARTIST BIO
+       ============================================================ */
+    .about {
+      /* inherits .section.section-alt */
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    /* REPLACE: artist photo */
+    .about-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1F1A14 0%, #2E2416 40%, #1A130D 70%, #221B12 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .about-photo-caption {
+      font-size: var(--size-meta);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(232, 232, 232, 0.4);
+    }
+
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 100px; height: 100px;
+      border-top: 1px solid var(--accent);
+      border-left: 1px solid var(--accent);
+      z-index: 1;
+    }
+
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 100px; height: 100px;
+      border-bottom: 1px solid var(--accent);
+      border-right: 1px solid var(--accent);
+      z-index: 1;
+    }
+
+    .about-text .section-title {
+      margin-bottom: 20px;
+    }
+
+    .about-body {
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+
+    /* REPLACE: artist bio paragraph */
+    .about-body p + p {
+      margin-top: 16px;
+    }
+
+    .about-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .skill-tag {
+      font-size: var(--size-meta);
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       SERVICES & PRICING
+       ============================================================ */
+    .services {
+      /* inherits .section */
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .services-header .section-subtitle {
+      margin-inline: auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .service-card {
+      background-color: var(--bg-alt);
+      padding: 40px 32px;
+      border: var(--border);
+      position: relative;
+      transition: border-color var(--transition-fast);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: transparent;
+      transition: background-color var(--transition-fast);
+    }
+
+    .service-card:hover::before {
+      background-color: var(--accent);
+    }
+
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: var(--size-body);
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .service-price-note {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       PROCESS
+       ============================================================ */
+    .process {
+      /* inherits .section.section-alt */
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--grid-gap);
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 24px);
+      right: calc(12.5% + 24px);
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .process-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--warm-white);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    .process-step-desc {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    .testimonials {
+      /* inherits .section */
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-alt);
+      padding: 36px 32px;
+      border: var(--border);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.35;
+      position: absolute;
+      top: 20px; left: 28px;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+    }
+
+    .testimonial-text {
+      font-size: var(--size-body);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .testimonial-avatar-placeholder {
+      width: 100%;
+      height: 100%;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: var(--size-body);
+      color: var(--text-primary);
+    }
+
+    .testimonial-meta {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       BOOKING CTA
+       ============================================================ */
+    .booking {
+      /* inherits .section */
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1A1410 0%, #0F0F0F 50%, #12111A 100%);
+    }
+
+    .booking-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212, 175, 55, 0.07) 0%, transparent 70%);
+    }
+
+    .booking-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .booking-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+
+    .booking-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .booking-subtitle {
+      font-size: var(--size-body);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .booking-actions {
+      display: flex;
+      gap: var(--ui-gap);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .booking-note {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Calendly placeholder widget */
+    .calendly-placeholder {
+      margin-top: 48px;
+      background-color: var(--bg-alt);
+      border: var(--border);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .calendly-placeholder-label {
+      font-size: var(--size-meta);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .calendly-placeholder-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .calendly-placeholder-note {
+      font-size: var(--size-meta);
+      color: rgba(232, 232, 232, 0.3);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background-color: var(--bg-alt);
+      border-top: var(--border);
+      padding-block: 56px 32px;
+      padding-inline: var(--section-pad-h);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-logo span {
+      color: var(--accent);
+    }
+
+    .footer-brand-desc {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      max-width: 260px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(232, 232, 232, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .footer-social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .footer-col-title {
+      font-size: var(--size-meta);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: var(--size-meta);
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-top: 28px;
+      border-top: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: var(--size-meta);
+      color: rgba(232, 232, 232, 0.35);
+    }
+
+    .footer-copy a {
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: var(--size-meta);
+      color: rgba(232, 232, 232, 0.35);
+    }
+
+    /* ============================================================
+       MOBILE RESPONSIVE — 768px
+       ============================================================ */
+    @media (max-width: 1023px) {
+      :root {
+        --section-pad-v: 60px;
+        --section-pad-h: 28px;
+        --size-hero: 3.6rem;
+        --size-h2: 2.4rem;
+        --grid-gap: 16px;
+      }
+
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-drawer { display: flex; }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-photo {
+        aspect-ratio: 4 / 3;
+        max-height: 360px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin-inline: auto;
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-steps::before { display: none; }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin-inline: auto;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .footer-inner > *:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* ============================================================
+       MOBILE RESPONSIVE — 375px
+       ============================================================ */
+    @media (max-width: 599px) {
+      :root {
+        --section-pad-v: 48px;
+        --section-pad-h: 20px;
+        --size-h2: 2rem;
+      }
+
+      .hero-title {
+        font-size: 2.6rem;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .portfolio-item--tall {
+        grid-row: span 1;
+      }
+
+      .portfolio-item--wide {
+        grid-column: span 2;
+      }
+
+      .portfolio-img {
+        min-height: 200px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar .container {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .booking-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-scroll-hint { display: none; }
+    }
+
+    /* ============================================================
+       1440px — large desktop tweaks
+       ============================================================ */
+    @media (min-width: 1440px) {
+      :root {
+        --section-pad-h: 60px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor elements (desktop only) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Mobile navigation drawer -->
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+    <!-- REPLACE: navigation links -->
+    <a href="#portfolio" class="drawer-link">Portfolio</a>
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#booking" class="drawer-link">Book Now</a>
+  </nav>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="nav" id="mainNav" role="banner">
+    <!-- REPLACE: studio name and logo -->
+    <a href="#" class="nav-logo">Void<span>Ink</span></a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <!-- REPLACE: navigation links -->
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#booking" class="nav-cta">Book a Session</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <!-- REPLACE: eyebrow label -->
+      <p class="hero-eyebrow reveal">Custom Tattoo Art &mdash; Est. 2017</p>
+
+      <!-- REPLACE: your headline -->
+      <h1 class="hero-title reveal delay-1">
+        Ink That<br />
+        <em>Tells Your</em><br />
+        Story
+      </h1>
+
+      <!-- REPLACE: your tagline -->
+      <p class="hero-tagline reveal delay-2">
+        Blackwork, fine line, traditional &amp; custom pieces. Every tattoo designed for the person wearing it — not the flash sheet.
+      </p>
+
+      <div class="hero-actions reveal delay-3">
+        <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+        <a href="#booking" class="btn btn-outline">Book a Consultation</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span class="hero-scroll-line"></span>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS BAR
+       ============================================================ -->
+  <div class="stats-bar" role="region" aria-label="Studio highlights">
+    <div class="container">
+      <!-- REPLACE: your statistics -->
+      <div class="stat-item reveal">
+        <span class="stat-number">8+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <span class="stat-number">2,400+</span>
+        <span class="stat-label">Tattoos Completed</span>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <span class="stat-number">4.9</span>
+        <span class="stat-label">Star Rating</span>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Styles Offered</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PORTFOLIO / GALLERY
+       ============================================================ -->
+  <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="container">
+      <div class="portfolio-header">
+        <div>
+          <p class="section-label">Portfolio</p>
+          <!-- REPLACE: portfolio section heading -->
+          <h2 class="section-title" id="portfolio-heading">Selected Work</h2>
+        </div>
+
+        <div class="portfolio-filters" role="group" aria-label="Filter portfolio by style">
+          <!-- REPLACE: tattoo styles you offer -->
+          <button class="filter-btn active" data-filter="all">All Styles</button>
+          <button class="filter-btn" data-filter="blackwork">Blackwork</button>
+          <button class="filter-btn" data-filter="fineline">Fine Line</button>
+          <button class="filter-btn" data-filter="traditional">Traditional</button>
+          <button class="filter-btn" data-filter="geometric">Geometric</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" role="list">
+
+        <!-- REPLACE: portfolio item 1 (tall/featured) -->
+        <div class="portfolio-item portfolio-item--tall reveal" role="listitem" data-style="blackwork">
+          <div class="portfolio-img grad-1 img-placeholder" aria-label="Blackwork sleeve tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <!-- REPLACE: work title and style -->
+            <p class="portfolio-overlay-title">Shadow Serpent Sleeve</p>
+            <p class="portfolio-overlay-tag">Blackwork</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 2 -->
+        <div class="portfolio-item reveal delay-1" role="listitem" data-style="fineline">
+          <div class="portfolio-img grad-2 img-placeholder" aria-label="Fine line floral tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Botanical Reverie</p>
+            <p class="portfolio-overlay-tag">Fine Line</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 3 -->
+        <div class="portfolio-item reveal delay-2" role="listitem" data-style="geometric">
+          <div class="portfolio-img grad-3 img-placeholder" aria-label="Geometric mandala tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Sacred Geometry</p>
+            <p class="portfolio-overlay-tag">Geometric</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 4 (wide/featured) -->
+        <div class="portfolio-item portfolio-item--wide reveal delay-1" role="listitem" data-style="traditional">
+          <div class="portfolio-img grad-4 img-placeholder" style="min-height:260px;" aria-label="Traditional eagle tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">American Eagle Banner</p>
+            <p class="portfolio-overlay-tag">Traditional</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 5 -->
+        <div class="portfolio-item reveal delay-3" role="listitem" data-style="blackwork">
+          <div class="portfolio-img grad-5 img-placeholder" aria-label="Blackwork moth tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Night Moth</p>
+            <p class="portfolio-overlay-tag">Blackwork</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 6 -->
+        <div class="portfolio-item reveal delay-1" role="listitem" data-style="fineline">
+          <div class="portfolio-img grad-6 img-placeholder" aria-label="Fine line portrait tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Minimalist Portrait</p>
+            <p class="portfolio-overlay-tag">Fine Line</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 7 -->
+        <div class="portfolio-item reveal delay-2" role="listitem" data-style="geometric">
+          <div class="portfolio-img grad-7 img-placeholder" aria-label="Geometric wolf tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Wolf Construct</p>
+            <p class="portfolio-overlay-tag">Geometric</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 8 -->
+        <div class="portfolio-item reveal delay-3" role="listitem" data-style="traditional">
+          <div class="portfolio-img grad-8 img-placeholder" aria-label="Traditional rose tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Old School Rose</p>
+            <p class="portfolio-overlay-tag">Traditional</p>
+          </div>
+        </div>
+
+        <!-- REPLACE: portfolio item 9 -->
+        <div class="portfolio-item reveal delay-4" role="listitem" data-style="blackwork">
+          <div class="portfolio-img grad-9 img-placeholder" aria-label="Blackwork skull tattoo placeholder"></div>
+          <div class="portfolio-overlay">
+            <p class="portfolio-overlay-title">Vanitas Study</p>
+            <p class="portfolio-overlay-tag">Blackwork</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT / ARTIST BIO
+       ============================================================ -->
+  <section class="section section-alt about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-photo reveal">
+          <!-- REPLACE: your artist photo -->
+          <div class="about-photo-placeholder">
+            <span class="about-photo-caption">Artist Photo</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p class="section-label reveal">About the Artist</p>
+          <!-- REPLACE: your name -->
+          <h2 class="section-title reveal delay-1" id="about-heading">Alex Mercer</h2>
+
+          <div class="about-body reveal delay-2">
+            <!-- REPLACE: your bio paragraphs -->
+            <p>
+              Based out of downtown Portland, I've spent eight years learning the craft of tattooing from the ground up — apprenticing under masters of blackwork and traditional styles before developing my own visual language.
+            </p>
+            <p>
+              Every piece I create starts with a conversation. I want to understand what you want to carry with you forever before I put a single line on paper. That consultation process is where the real design work happens.
+            </p>
+            <p>
+              I specialize in bold blackwork, delicate fine-line work, and custom pieces that blend styles in ways flash art never could. My studio is a judgment-free zone — bring your wildest reference, your deepest meaning, or just a vague feeling and we'll figure it out together.
+            </p>
+          </div>
+
+          <!-- REPLACE: your specialties / skills -->
+          <div class="about-skills reveal delay-3" role="list" aria-label="Specialties">
+            <span class="skill-tag" role="listitem">Blackwork</span>
+            <span class="skill-tag" role="listitem">Fine Line</span>
+            <span class="skill-tag" role="listitem">Traditional</span>
+            <span class="skill-tag" role="listitem">Geometric</span>
+            <span class="skill-tag" role="listitem">Cover-Ups</span>
+            <span class="skill-tag" role="listitem">Custom Design</span>
+          </div>
+
+          <div class="reveal delay-4">
+            <a href="#booking" class="btn btn-primary">Book a Consultation</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES & PRICING
+       ============================================================ -->
+  <section class="section services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="services-header">
+        <p class="section-label reveal">Services</p>
+        <!-- REPLACE: services section heading -->
+        <h2 class="section-title reveal delay-1" id="services-heading">What I Offer</h2>
+        <p class="section-subtitle reveal delay-2">
+          Every session is a collaboration. Pricing reflects the complexity, size, and time required for each unique piece.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- REPLACE: service 1 -->
+        <div class="service-card reveal">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 32 L20 8 L32 32" stroke="#D4AF37" stroke-width="1.5"/>
+            <path d="M12 24 L28 24" stroke="#D4AF37" stroke-width="1.5"/>
+          </svg>
+          <h3 class="service-name">Custom Design</h3>
+          <p class="service-desc">
+            A fully original tattoo designed around your vision. Includes an initial design consultation, revision rounds, and a final stencil review before we begin.
+          </p>
+          <div class="service-price">$200 – $800+</div>
+          <!-- REPLACE: pricing note -->
+          <p class="service-price-note">Depending on size &amp; complexity</p>
+        </div>
+
+        <!-- REPLACE: service 2 -->
+        <div class="service-card reveal delay-1">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" stroke="#D4AF37" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="6" stroke="#D4AF37" stroke-width="1"/>
+          </svg>
+          <h3 class="service-name">Fine Line Work</h3>
+          <p class="service-desc">
+            Delicate, precise line work for botanical illustrations, portraits, and minimalist designs. Requires multiple needle configurations and meticulous technique.
+          </p>
+          <div class="service-price">$150 – $600</div>
+          <p class="service-price-note">Minimum session: 2 hours</p>
+        </div>
+
+        <!-- REPLACE: service 3 -->
+        <div class="service-card reveal delay-2">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="8" width="24" height="24" stroke="#D4AF37" stroke-width="1.5"/>
+            <path d="M8 20 L20 8 M20 32 L32 20" stroke="#D4AF37" stroke-width="1"/>
+          </svg>
+          <h3 class="service-name">Cover-Up Sessions</h3>
+          <p class="service-desc">
+            Breathing new life into work you've grown out of. Cover-ups require creative problem-solving and multiple planning sessions — the result is always worth it.
+          </p>
+          <div class="service-price">$300 – $1,200+</div>
+          <p class="service-price-note">Requires in-person consultation</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS
+       ============================================================ -->
+  <section class="section section-alt process" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="process-header">
+        <p class="section-label reveal">How It Works</p>
+        <!-- REPLACE: process section heading -->
+        <h2 class="section-title reveal delay-1" id="process-heading">From Idea to Ink</h2>
+      </div>
+
+      <div class="process-steps">
+        <!-- REPLACE: process steps -->
+        <div class="process-step reveal">
+          <div class="process-number">01</div>
+          <h3 class="process-step-title">Consultation</h3>
+          <p class="process-step-desc">We discuss your idea, placement, style, and references. In-person or via Calendly.</p>
+        </div>
+
+        <div class="process-step reveal delay-1">
+          <div class="process-number">02</div>
+          <h3 class="process-step-title">Custom Design</h3>
+          <p class="process-step-desc">I create your stencil and share it for review. We revise until it's perfect.</p>
+        </div>
+
+        <div class="process-step reveal delay-2">
+          <div class="process-number">03</div>
+          <h3 class="process-step-title">Session Day</h3>
+          <p class="process-step-desc">We tattoo. Music, good energy, and a result you'll be proud of for life.</p>
+        </div>
+
+        <div class="process-step reveal delay-3">
+          <div class="process-number">04</div>
+          <h3 class="process-step-title">Aftercare</h3>
+          <p class="process-step-desc">Full aftercare guide provided. Free touch-up within 90 days if needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="testimonials-header">
+        <p class="section-label reveal">Client Stories</p>
+        <!-- REPLACE: testimonials heading -->
+        <h2 class="section-title reveal delay-1" id="testimonials-heading">Worn With Pride</h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <!-- REPLACE: testimonial 1 -->
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+          </div>
+          <!-- REPLACE: testimonial text -->
+          <p class="testimonial-text">
+            "Alex took my vague idea of 'something dark and botanical' and turned it into the most beautiful piece I own. The consultation was patient, the session was actually relaxing, and the result is exactly what I imagined but better."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <!-- REPLACE: client photo -->
+              <div class="testimonial-avatar-placeholder grad-2"></div>
+            </div>
+            <div>
+              <!-- REPLACE: client name and detail -->
+              <p class="testimonial-name">Sarah M.</p>
+              <p class="testimonial-meta">Full sleeve client, Portland</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPLACE: testimonial 2 -->
+        <div class="testimonial-card reveal delay-1">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+          </div>
+          <p class="testimonial-text">
+            "I came in wanting to cover up a regrettable tribal piece from my twenties. Alex didn't just cover it — he transformed it into something I actively show off. The design process was thorough and he never made me feel embarrassed about what was underneath."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <div class="testimonial-avatar-placeholder grad-4"></div>
+            </div>
+            <div>
+              <p class="testimonial-name">James T.</p>
+              <p class="testimonial-meta">Cover-up client, Seattle</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPLACE: testimonial 3 -->
+        <div class="testimonial-card reveal delay-2">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+            <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 10,6 15,6 11,9 13,14 8,11 3,14 5,9 1,6 6,6"/></svg>
+          </div>
+          <p class="testimonial-text">
+            "My fine-line botanical piece is hands down the best tattoo I've ever gotten. Three years in and the lines are still razor sharp. Alex clearly knows exactly how to work in this style. Booking was dead simple through the website and the communication was professional throughout."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <div class="testimonial-avatar-placeholder grad-6"></div>
+            </div>
+            <div>
+              <p class="testimonial-name">Elena V.</p>
+              <p class="testimonial-meta">Fine line client, Vancouver</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOOKING CTA
+       ============================================================ -->
+  <section class="section booking" id="booking" aria-labelledby="booking-heading">
+    <div class="booking-bg"></div>
+    <div class="container">
+      <div class="booking-inner">
+        <p class="section-label reveal">Ready to Start?</p>
+        <!-- REPLACE: booking section headline -->
+        <h2 class="booking-title reveal delay-1" id="booking-heading">
+          Let's Create Something <em>Permanent</em>
+        </h2>
+        <!-- REPLACE: booking subtext -->
+        <p class="booking-subtitle reveal delay-2">
+          Consultations are free. Sessions book out 4-6 weeks in advance. Lock in your spot now — spots go fast, especially for larger custom pieces.
+        </p>
+
+        <div class="booking-actions reveal delay-3">
+          <!-- REPLACE: your Calendly link -->
+          <a href="https://calendly.com/YOUR_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Book on Calendly
+          </a>
+          <!-- REPLACE: your email or contact link -->
+          <a href="mailto:hello@voidinkstudio.com" class="btn btn-outline">
+            Send an Email
+          </a>
+        </div>
+
+        <!-- REPLACE: reassurance note -->
+        <p class="booking-note reveal delay-4">No deposit required to book a consultation &mdash; just a conversation.</p>
+
+        <!-- Calendly embed placeholder -->
+        <!-- REPLACE: embed your Calendly widget here — delete the placeholder div below -->
+        <div class="calendly-placeholder reveal delay-5">
+          <span class="calendly-placeholder-label">Booking Calendar</span>
+          <span class="calendly-placeholder-title">Calendly Widget Goes Here</span>
+          <!-- REPLACE: paste Calendly embed code here:
+               <div class="calendly-inline-widget"
+                    data-url="https://calendly.com/YOUR_USERNAME/consultation"
+                    style="min-width:320px;height:630px;">
+               </div>
+               <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js"></script>
+          -->
+          <span class="calendly-placeholder-note">Paste Calendly embed code to activate</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div>
+        <!-- REPLACE: studio name -->
+        <p class="footer-brand-logo">Void<span>Ink</span></p>
+        <!-- REPLACE: footer tagline -->
+        <p class="footer-brand-desc">
+          Custom tattoo studio in Portland, OR. Blackwork, fine line, traditional, and geometric specialties. By appointment.
+        </p>
+        <div class="footer-socials">
+          <!-- REPLACE: your social links -->
+          <a href="https://instagram.com/YOUR_HANDLE" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            IG
+          </a>
+          <a href="https://tiktok.com/@YOUR_HANDLE" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            TT
+          </a>
+          <a href="https://pinterest.com/YOUR_HANDLE" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+            PT
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <ul class="footer-links">
+          <!-- REPLACE: navigation links -->
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-links">
+          <!-- REPLACE: your services -->
+          <li><a href="#services">Custom Design</a></li>
+          <li><a href="#services">Fine Line</a></li>
+          <li><a href="#services">Blackwork</a></li>
+          <li><a href="#services">Traditional</a></li>
+          <li><a href="#services">Cover-Ups</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <ul class="footer-links">
+          <!-- REPLACE: your contact details -->
+          <li><a href="mailto:hello@voidinkstudio.com">hello@voidinkstudio.com</a></li>
+          <li><a href="tel:+15035550100">+1 (503) 555-0100</a></li>
+          <!-- REPLACE: studio address -->
+          <li><span style="color: var(--text-secondary); font-size: var(--size-meta);">123 NW 23rd Ave<br />Portland, OR 97210</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <!-- REPLACE: your name and year -->
+      <p class="footer-copy">
+        &copy; 2026 Void Ink Studio. All rights reserved. &mdash;
+        Template: <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer">VOID INK by YourBrand</a>
+      </p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <!-- REPLACE: privacy and terms links -->
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Custom cursor, scroll nav, reveal, filters
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- Custom Cursor ---- */
+      var dot  = document.getElementById('cursorDot');
+      var ring = document.getElementById('cursorRing');
+
+      if (dot && ring && window.innerWidth > 1023) {
+        var mouseX = 0, mouseY = 0;
+        var ringX  = 0, ringY  = 0;
+
+        document.addEventListener('mousemove', function (e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.left = mouseX + 'px';
+          dot.style.top  = mouseY + 'px';
+        });
+
+        function animateRing() {
+          ringX += (mouseX - ringX) * 0.14;
+          ringY += (mouseY - ringY) * 0.14;
+          ring.style.left = ringX + 'px';
+          ring.style.top  = ringY + 'px';
+          requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .portfolio-item, .filter-btn').forEach(function (el) {
+          el.addEventListener('mouseenter', function () {
+            document.body.classList.add('cursor-hover');
+          });
+          el.addEventListener('mouseleave', function () {
+            document.body.classList.remove('cursor-hover');
+          });
+        });
+      }
+
+      /* ---- Sticky Nav ---- */
+      var nav = document.getElementById('mainNav');
+      if (nav) {
+        var onScroll = function () {
+          if (window.scrollY > 60) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* ---- Mobile Nav Toggle ---- */
+      var toggle = document.getElementById('navToggle');
+      var drawer = document.getElementById('navDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.contains('open');
+          drawer.classList.toggle('open', !isOpen);
+          toggle.classList.toggle('active', !isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          document.body.style.overflow = isOpen ? '' : 'hidden';
+        });
+
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            toggle.classList.remove('active');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+      /* ---- Scroll Reveal ---- */
+      var revealEls = document.querySelectorAll('.reveal, .reveal-fade');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        /* Fallback for old browsers */
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      /* ---- Portfolio Filter ---- */
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          portfolioItems.forEach(function (item) {
+            if (filter === 'all' || item.getAttribute('data-style') === filter) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+    }());
+  </script>
+
+</body>
+</html>
