@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.openclaw.ai)",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:velvetshark.com)",
+      "Bash(node scripts/run-lean.js --stream templates --dry-run)",
+      "Bash(node scripts/run-lean.js --stream ebooks --niche freelance-pricing-guide --dry-run)",
+      "Bash(node scripts/run-lean.js --stream prompts --dry-run)",
+      "WebFetch(domain:templatesjungle.gumroad.com)",
+      "WebFetch(domain:templifystudio.gumroad.com)",
+      "Bash(python3:*)",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const j=JSON.parse\\(fs.readFileSync\\(''C:/Users/omkar/OneDrive/Desktop/gumroad-agent-factory/products/templates/tattoo-artist-portfolio-listing.json'',''utf8''\\)\\); console.log\\(''Title length:'', j.title.length\\); console.log\\(''Description word count:'', j.description.split\\(/\\\\s+/\\).length\\); console.log\\(''Tags count:'', j.tags.length\\); console.log\\(''Has bullets:'', !!j.feature_bullets\\); console.log\\(''Has FAQ:'', !!j.faq\\); console.log\\(''Price type:'', typeof j.price\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const j=JSON.parse\\(fs.readFileSync\\(''C:/Users/omkar/OneDrive/Desktop/gumroad-agent-factory/products/templates/tattoo-artist-portfolio-listing.json'',''utf8''\\)\\); console.log\\(''Title length:'', j.title.length\\); console.log\\(''Description word count:'', j.description.split\\(/\\\\s+/\\).length\\); console.log\\(''Tags count:'', j.tags.length\\); console.log\\(''Has bullets:'', Array.isArray\\(j.feature_bullets\\)\\); console.log\\(''Has FAQ:'', Array.isArray\\(j.faq\\)\\); console.log\\(''Price type:'', typeof j.price\\);\")",
+      "Bash(\"C:\\\\Users\\\\omkar\\\\OneDrive\\\\Desktop\\\\gumroad-agent-factory\\\\logs\\\\approvals\\\\tattoo-artist-portfolio-qa-verdict.md\":*)",
+      "Bash(node scripts/publish.js --listing products/templates/tattoo-artist-portfolio-listing.json --file products/templates/tattoo-artist-portfolio.html --dry-run)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ]
+  }
+}
