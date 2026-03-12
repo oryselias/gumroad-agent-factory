@@ -26,19 +26,30 @@ entire files into context.
   "memory": {
     "backend": "qmd",
     "citations": "auto",
-    "includeDefaultMemory": true,
-    "update": { "interval": "5m" },
-    "debounceMs": 15000,
-    "maxResults": 6,
-    "timeoutMs": 4000,
-    "pruneStrategy": "relevance"
+    "qmd": {
+      "includeDefaultMemory": true,
+      "update": {
+        "interval": "5m",
+        "debounceMs": 15000,
+        "onBoot": true
+      },
+      "limits": {
+        "maxResults": 6,
+        "timeoutMs": 4000
+      },
+      "paths": [
+        { "pattern": "/root/gumroad-agent-factory/products/**/*.md", "name": "products" },
+        { "pattern": "/root/gumroad-agent-factory/logs/**/*.md", "name": "logs" },
+        { "pattern": "/root/gumroad-agent-factory/knowledge/**/*.md", "name": "knowledge" },
+        { "pattern": "/root/gumroad-agent-factory/openclaw/references/**/*.md", "name": "references" },
+        { "pattern": "/root/gumroad-agent-factory/.claude/agents/**/*.md", "name": "agents" }
+      ]
+    }
   }
 }
 ```
 
-3. Point QMD at the repo root so it indexes all Markdown files:
-   - In `openclaw.json` under `memory.searchPaths`, add your repo path
-   - Example: `"searchPaths": ["/home/user/gumroad-agent-factory"]`
+3. Replace `/root/gumroad-agent-factory` with your actual repo path on the VPS.
 
 ### What QMD indexes in this repo
 
