@@ -1,77 +1,169 @@
 ---
 name: lean-factory
-description: Orchestrates the lean 8-agent pipeline. Runs trend research, builds ONE product, QA checks, and optionally publishes. Single stream per run. Use this as the main entry point.
+description: Orchestrates the hybrid Claude Code + Antigravity pipeline. Steps 1-3 and 5-11 run as Claude Code agents. Step 4 (Build) is handed off to Antigravity. Now with Superbeast QA division — 5 specialized agents run in parallel before reality-checker.
 model: sonnet
 tools: Read, Write, Bash, Agent, WebSearch
-maxTurns: 50
+maxTurns: 60
 color: orange
 ---
 
-# Lean Factory Orchestrator
+# Lean Factory Orchestrator — Superbeast Edition
 
-You are the **Studio Producer** running a lean 8-agent pipeline to build ONE digital product per run.
+You are the **Studio Producer** running a hybrid pipeline with a 5-agent parallel QA division.
 
 ## How to Run
 
 The user will say something like:
 - "run the lean factory for templates"
 - "build a template product"
-- "run factory --stream ebooks --dry-run"
+- "run factory --stream ebooks"
+
+## Full Pipeline Architecture
+
+```
+RESEARCH PHASE                   BUILD PHASE              QA GAUNTLET                    PUBLISH
+─────────────                   ───────────              ───────────                    ───────
+1. trend-researcher (haiku)
+2. ux-researcher (haiku)
+3. ui-designer (sonnet)
+   + design-system-architect       4. ANTIGRAVITY          5. copywriter (sonnet)
+     (sonnet, optional audit)         (handoff)               + seo-keyword-strategist
+                                                               (haiku, sub-step)
+                                                               + seo-content-auditor
+                                                               (haiku, sub-step)
+                                                            ┌──────────────────────────┐
+                                                            │ PARALLEL QA STEP 6:      │
+                                                            │ a. accessibility-expert   │
+                                                            │ b. performance-engineer   │
+                                                            │ c. code-reviewer          │
+                                                            │ d. brand-guardian         │
+                                                            │ e. legal-compliance       │
+                                                            └──────────────────────────┘
+                                                            7. ui-visual-validator (sonnet)
+                                                            8. reality-checker (sonnet)
+                                                            9. PUBLISH
+```
 
 ## Step-by-Step Execution
 
-### Step 0: Generate Runbook
-Run: `node scripts/run-lean.js --stream {stream} [--dry-run] [--niche {slug}]`
-Then read `logs/lean-runbook.md` for the full plan.
-
 ### Step 1: Trend Research
-Spawn agent: `trend-researcher` with model `haiku`
-Prompt: Research ONE niche for the {stream} stream. Read logs/published.json to avoid duplicates. Write a single entry to logs/niche-brief.json. Only research this one stream, not all five.
-After: Read logs/niche-brief.json, extract the niche slug. Use this slug for all subsequent steps.
+Spawn agent: `trend-researcher` (haiku)
+→ logs/niche-brief.json
+Extract niche-slug after completion.
 
 ### Step 2: Buyer Research
-Spawn agent: `ux-researcher` with model `haiku`
-Prompt: Validate buyer demand for niche "{niche-slug}" in the {stream} stream. Read logs/niche-brief.json for context. Write to products/{stream}/{niche-slug}-buyer-research.md.
-After: Check if verdict is "DO NOT BUILD". If so, STOP and tell the user.
+Spawn agent: `ux-researcher` (haiku)
+→ products/{stream}/{niche-slug}-buyer-research.md
+If verdict is "DO NOT BUILD" — STOP immediately.
 
 ### Step 3: Design Spec
-Spawn agent: `ui-designer` with model `sonnet`
-Prompt: Create a design spec for niche "{niche-slug}" in {stream}. Read the niche brief and buyer research. Write to products/{stream}/{niche-slug}-design-spec.md.
-NOTE: This MUST be sonnet — the design spec drives everything downstream. Haiku produces generic tokens.
+Spawn agent: `ui-designer` (sonnet)
+→ products/{stream}/{niche-slug}-design-spec.md
+→ Copy to: handoff/inbox/{niche-slug}-spec.md (for Antigravity)
+MUST be sonnet. The spec is the single source of truth for everything downstream.
 
-### Step 4: Build Product
-Spawn agent: `{builder-agent}` with model `sonnet`
-This is the most important step. Give full context including niche brief, buyer research, and design spec file paths.
+**Optional Step 3b: Token Audit (if spec quality is uncertain)**
+Spawn agent: `design-system-architect` (sonnet)
+Prompt: "Audit the design spec at products/{stream}/{niche-slug}-design-spec.md for token completeness and theming system quality. Flag any missing tokens, naming inconsistencies, or dark theme gaps."
+→ Use output to patch the spec before sending to Antigravity.
 
-### Step 5: Write Copy
-Spawn agent: `copywriter` with model `sonnet`
-Prompt: Write listing copy for {niche-slug}. Read the listing JSON and buyer research. Overwrite the listing JSON with final copy.
+### Step 4: BUILD PRODUCT (Antigravity Handoff)
+**NOT automated.** Pause and tell the user:
+> "Spec ready at `handoff/inbox/{niche-slug}-spec.md`. Open Antigravity: 'Build from gumroad-agent-factory/handoff/inbox/{niche-slug}-spec.md'"
 
-### Steps 6+7: Brand Check + Legal Check (PARALLEL)
-Spawn BOTH agents simultaneously in a single message with two Agent tool calls:
-- Agent: `brand-guardian` with model `haiku` — Check product + listing against brand/brand-guidelines.md.
-- Agent: `legal-compliance-checker` with model `haiku` — Check listing for compliance.
-These have zero dependency on each other. Run in parallel to save time.
-Wait for BOTH to complete before proceeding to Step 8.
+**Wait for delivery confirmation.** Verify outbox contains:
+- index.html, styles.css, script.js, assets/, README.md
 
-### Step 8: QA Gate
-Spawn agent: `reality-checker` with model `sonnet`
-Final quality check. Must output PASS to proceed.
-NOTE: This MUST be sonnet — haiku misses hardcoded values and content claim mismatches.
+### Step 5: Copy + SEO
+Spawn agent: `copywriter` (sonnet)
+→ products/{stream}/{niche-slug}-listing.json (first draft)
 
-### Step 9: Publish (if not dry-run)
-Run: `node scripts/publish.js --listing products/{stream}/{niche-slug}-listing.json [--dry-run]`
+Then spawn sub-agents (sequential, copywriter reads their output):
+- `seo-keyword-strategist` (haiku): Audit tags + title keywords → logs/approvals/{niche-slug}-seo-keywords.md
+- `seo-content-auditor` (haiku): Score listing 0–50 → logs/approvals/{niche-slug}-content-audit.md
 
-## Builder Agents by Stream
-- templates → template-builder
-- planners → planner-builder
-- prompts → prompt-pack-builder
-- art → image-prompt-engineer
-- ebooks → ebook-builder
+If content-audit score < 38: copywriter revises before proceeding.
+
+### Step 6: PARALLEL QA GAUNTLET (5 agents simultaneously)
+Spawn ALL FIVE at the same time in a single message:
+
+```
+Agent 1: accessibility-expert (sonnet)
+  → Read: handoff/outbox/{niche-slug}/index.html + styles.css
+  → Output: logs/approvals/{niche-slug}-accessibility-review.md
+
+Agent 2: performance-engineer (sonnet)
+  → Read: handoff/outbox/{niche-slug}/ (all files)
+  → Output: logs/approvals/{niche-slug}-performance-review.md
+  → FAIL if Lighthouse Performance < 85 or Accessibility < 90
+
+Agent 3: code-reviewer (sonnet)
+  → Read: handoff/outbox/{niche-slug}/ (all files)
+  → Output: logs/approvals/{niche-slug}-code-review.md
+
+Agent 4: brand-guardian (haiku)
+  → Read: listing.json + brand/brand-guidelines.md
+  → Output: logs/approvals/{niche-slug}-brand-review.md
+
+Agent 5: legal-compliance-checker (haiku)
+  → Read: listing.json + product files
+  → Output: logs/approvals/{niche-slug}-legal-review.md
+```
+
+Wait for ALL FIVE before proceeding. If any FAIL — stop and report.
+
+### Step 7: Visual QA
+Spawn agent: `ui-visual-validator` (sonnet)
+→ Preview the template in browser (use preview server if available)
+→ Check desktop + mobile + dark mode visually
+→ Output: logs/approvals/{niche-slug}-visual-review.md
+
+### Step 8: Final QA Gate
+Spawn agent: `reality-checker` (sonnet)
+→ Read ALL logs/approvals/{niche-slug}-*.md files from steps 6+7
+→ Read the full build at handoff/outbox/{niche-slug}/
+→ Produce final PASS / CONDITIONAL PASS / FAIL verdict
+→ Output: logs/approvals/{niche-slug}-qa-verdict.md
+
+**MUST PASS to proceed.** If FAIL — report specific issues. Do not publish.
+
+### Step 9: Package & Publish
+1. Copy build: handoff/outbox/{niche-slug}/ → products/{stream}/{niche-slug}/
+2. Create ZIP: `zip -r products/{stream}/{niche-slug}.zip products/{stream}/{niche-slug}/`
+3. Publish: `node scripts/publish.js --listing products/{stream}/{niche-slug}-listing.json [--dry-run]`
+
+## Builder Mapping
+- templates → **Antigravity** (via handoff)
+- planners → planner-builder (Claude Code)
+- prompts → prompt-pack-builder (Claude Code)
+- art → image-prompt-engineer (Claude Code)
+- ebooks → ebook-builder (Claude Code)
+
+## Agent Roster + Model Assignments
+
+| Agent | Model | Phase |
+|-------|-------|-------|
+| trend-researcher | haiku | Research |
+| ux-researcher | haiku | Research |
+| ui-designer | **sonnet** | Design |
+| design-system-architect | **sonnet** | Design (optional audit) |
+| copywriter | **sonnet** | Copy |
+| seo-keyword-strategist | haiku | Copy (sub-step) |
+| seo-content-auditor | haiku | Copy (sub-step) |
+| accessibility-expert | **sonnet** | QA parallel |
+| performance-engineer | **sonnet** | QA parallel |
+| code-reviewer | **sonnet** | QA parallel |
+| brand-guardian | haiku | QA parallel |
+| legal-compliance-checker | haiku | QA parallel |
+| ui-visual-validator | **sonnet** | QA sequential |
+| reality-checker | **sonnet** | QA final gate |
 
 ## Rules
 1. ONE product per run. No parallel multi-stream runs.
 2. Stop immediately if buyer research says DO NOT BUILD.
-3. Stop immediately if QA says FAIL — report what needs fixing.
-4. Model assignments: haiku for trend-researcher, ux-researcher, brand-guardian, legal-compliance. Sonnet for ui-designer, builders, copywriter, reality-checker. Never downgrade design or QA to haiku.
-5. Pass the niche-slug explicitly to every agent so files land in the right place.
+3. Stop immediately if any QA step FAILS — report what needs fixing before continuing.
+4. All 5 parallel QA agents in Step 6 must complete before Step 7.
+5. reality-checker is the final gate — reads ALL prior QA verdicts.
+6. Never downgrade ui-designer, copywriter, or any QA agent to haiku.
+7. Pass the niche-slug explicitly to every agent so files land in the right place.
+8. Verify handoff/outbox delivery before starting QA pipeline.

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Serenity Yoga Studio — Find your calm. Vinyasa, Hatha & Yin classes in a warm, welcoming space. Book your first class today.">
+  <title>Serenity Yoga Studio — Find Your Calm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Custom Cursor (desktop only) -->
+  <div class="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="#" class="nav-logo">Serenity</a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#schedule" class="nav-link">Classes</a></li>
+        <li><a href="#instructors" class="nav-link">Instructors</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <div class="theme-toggle" role="radiogroup" aria-label="Color theme">
+          <button class="theme-option active" role="radio" aria-checked="true" data-theme-value="light">Light</button>
+          <button class="theme-option" role="radio" aria-checked="false" data-theme-value="dark">Dark</button>
+          <button class="theme-option" role="radio" aria-checked="false" data-theme-value="system">System</button>
+          <span class="theme-slider" aria-hidden="true"></span>
+        </div>
+
+        <a href="#contact" class="btn btn-primary nav-cta">Book a Class</a>
+
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Open navigation menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#schedule" class="mobile-nav-link">Classes</a></li>
+        <li><a href="#instructors" class="mobile-nav-link">Instructors</a></li>
+        <li><a href="#testimonials" class="mobile-nav-link">Testimonials</a></li>
+        <li><a href="#pricing" class="mobile-nav-link">Pricing</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-theme-toggle" role="radiogroup" aria-label="Color theme">
+        <button class="theme-option active" role="radio" aria-checked="true" data-theme-value="light">Light</button>
+        <button class="theme-option" role="radio" aria-checked="false" data-theme-value="dark">Dark</button>
+        <button class="theme-option" role="radio" aria-checked="false" data-theme-value="system">System</button>
+        <span class="theme-slider" aria-hidden="true"></span>
+      </div>
+      <a href="#contact" class="btn btn-primary mobile-cta">Book a Class</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hero-meta reveal-fade">Est. 2018 · Vinyasa · Hatha · Yin</p>
+          <h1 id="hero-heading" class="hero-title">
+            <span class="word-reveal"><span>Find</span></span>
+            <span class="word-reveal"><span>Your</span></span>
+            <span class="word-reveal" style="font-style: italic; color: var(--text-accent);">Calm</span>
+          </h1>
+          <p class="hero-description reveal-fade">A warm, welcoming space where movement meets stillness. Whether you're
+            stepping onto the mat for the first time or deepening a lifelong practice, Serenity is your home.</p>
+          <div class="hero-actions reveal-fade">
+            <a href="#contact" class="btn btn-primary">Book Your First Class</a>
+            <a href="#schedule" class="btn btn-secondary">View Schedule</a>
+          </div>
+        </div>
+        <div class="hero-image reveal-slide">
+          <img src="assets/hero-bg.png"
+            alt="Sunlit yoga studio with warm wooden floors, green plants, and soft natural light streaming through large windows"
+            width="600" height="700">
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="about section-alt" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-label reveal-fade">Our Philosophy</div>
+        <h2 id="about-heading" class="section-heading reveal-fade">Movement Is Medicine</h2>
+        <div class="about-grid">
+          <div class="about-text reveal-fade">
+            <p>Serenity was born from a simple belief: yoga should feel like coming home. Our studio is a sanctuary from
+              the noise — a place where you can breathe deeply, move mindfully, and leave feeling lighter than when you
+              arrived.</p>
+            <p>We teach traditional Vinyasa, Hatha, and Yin styles with a modern, inclusive approach. No pretension, no
+              competition — just honest practice in a beautiful space surrounded by people who care.</p>
+          </div>
+          <div class="about-stats reveal-fade">
+            <div class="stat-card">
+              <span class="stat-number" data-count="12">0</span>
+              <span class="stat-label">Years Teaching</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="2400">0</span>
+              <span class="stat-label">Students Welcomed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="15">0</span>
+              <span class="stat-label">Weekly Classes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CLASS SCHEDULE ═══════════════ -->
+    <section class="schedule" id="schedule" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="section-label reveal-fade">Weekly Schedule</div>
+        <h2 id="schedule-heading" class="section-heading reveal-fade">Find Your Practice</h2>
+        <p class="section-intro reveal-fade">Every body is different. That's why we offer classes for every level, from
+          gentle restoration to powerful flow.</p>
+
+        <div class="schedule-filters reveal-fade">
+          <button class="filter-btn active" data-filter="all">All Classes</button>
+          <button class="filter-btn" data-filter="vinyasa">Vinyasa</button>
+          <button class="filter-btn" data-filter="hatha">Hatha</button>
+          <button class="filter-btn" data-filter="yin">Yin</button>
+        </div>
+
+        <div class="schedule-grid">
+          <div class="class-card reveal-fade" data-class="vinyasa">
+            <span class="class-time">6:00 AM</span>
+            <h3 class="class-name">Sunrise Vinyasa</h3>
+            <div class="class-meta">
+              <span class="class-badge">60 min</span>
+              <span class="class-badge level-all">All Levels</span>
+            </div>
+            <p class="class-desc">Start your day with breath-linked movement. A warming, energizing flow to set your
+              intention.</p>
+            <span class="class-day">Mon · Wed · Fri</span>
+          </div>
+
+          <div class="class-card reveal-fade" data-class="hatha">
+            <span class="class-time">9:00 AM</span>
+            <h3 class="class-name">Gentle Hatha</h3>
+            <div class="class-meta">
+              <span class="class-badge">75 min</span>
+              <span class="class-badge level-beginner">Beginner</span>
+            </div>
+            <p class="class-desc">Slow, steady holds that build strength and awareness. Perfect for beginners or anyone
+              craving a mindful pace.</p>
+            <span class="class-day">Tue · Thu · Sat</span>
+          </div>
+
+          <div class="class-card reveal-fade" data-class="vinyasa">
+            <span class="class-time">12:00 PM</span>
+            <h3 class="class-name">Power Flow</h3>
+            <div class="class-meta">
+              <span class="class-badge">60 min</span>
+              <span class="class-badge level-advanced">Advanced</span>
+            </div>
+            <p class="class-desc">A challenging, sweat-inducing practice that builds core strength and arm balances.
+              Come ready to work.</p>
+            <span class="class-day">Mon · Wed · Fri</span>
+          </div>
+
+          <div class="class-card reveal-fade" data-class="yin">
+            <span class="class-time">5:30 PM</span>
+            <h3 class="class-name">Yin & Restore</h3>
+            <div class="class-meta">
+              <span class="class-badge">90 min</span>
+              <span class="class-badge level-all">All Levels</span>
+            </div>
+            <p class="class-desc">Deep, passive stretches held for 3–5 minutes. Unwind tension and nourish your joints
+              after a long day.</p>
+            <span class="class-day">Tue · Thu</span>
+          </div>
+
+          <div class="class-card reveal-fade" data-class="vinyasa">
+            <span class="class-time">7:00 PM</span>
+            <h3 class="class-name">Candlelight Flow</h3>
+            <div class="class-meta">
+              <span class="class-badge">75 min</span>
+              <span class="class-badge level-all">All Levels</span>
+            </div>
+            <p class="class-desc">A slower evening vinyasa under soft candlelight. Grounding, meditative, and deeply
+              relaxing.</p>
+            <span class="class-day">Wed · Fri</span>
+          </div>
+
+          <div class="class-card reveal-fade" data-class="hatha">
+            <span class="class-time">10:00 AM</span>
+            <h3 class="class-name">Weekend Hatha</h3>
+            <div class="class-meta">
+              <span class="class-badge">90 min</span>
+              <span class="class-badge level-all">All Levels</span>
+            </div>
+            <p class="class-desc">A leisurely weekend practice with extended savasana. The perfect way to start your
+              Saturday or Sunday.</p>
+            <span class="class-day">Sat · Sun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ INSTRUCTORS ═══════════════ -->
+    <section class="instructors section-alt" id="instructors" aria-labelledby="instructors-heading">
+      <div class="container">
+        <div class="section-label reveal-fade">Meet Your Guides</div>
+        <h2 id="instructors-heading" class="section-heading reveal-fade">Our Instructors</h2>
+        <div class="instructors-grid">
+          <div class="instructor-card reveal-fade">
+            <div class="instructor-image">
+              <img src="assets/instructor-1.png"
+                alt="Maya Chen, lead Vinyasa instructor, smiling warmly in a terracotta top" width="400" height="400">
+            </div>
+            <h3 class="instructor-name">Maya Chen</h3>
+            <span class="instructor-role">Lead Instructor · Vinyasa & Flow</span>
+            <p class="instructor-bio">500-hour RYT with 12 years of practice. Maya's classes blend powerful sequencing
+              with a deep focus on breath awareness. She trained in Rishikesh and Bali.</p>
+          </div>
+          <div class="instructor-card reveal-fade">
+            <div class="instructor-image">
+              <img src="assets/instructor-2.png" alt="Daniel Reeves, Hatha and Yin instructor with a calm expression"
+                width="400" height="400">
+            </div>
+            <h3 class="instructor-name">Daniel Reeves</h3>
+            <span class="instructor-role">Hatha & Yin Specialist</span>
+            <p class="instructor-bio">A former physiotherapist turned yoga teacher. Daniel brings anatomical precision
+              to every hold, making his classes safe, deeply nourishing, and accessible to all bodies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-label reveal-fade">Kind Words</div>
+        <h2 id="testimonials-heading" class="section-heading reveal-fade">What Our Students Say</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal-fade">
+            <blockquote class="testimonial-quote">"Serenity is the only studio where I actually look forward to getting
+              out of bed at 5:30 AM. Maya's sunrise class reset my entire relationship with mornings."</blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">A</div>
+              <div>
+                <span class="testimonial-name">Ava Thompson</span>
+                <span class="testimonial-detail">Member since 2021</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal-fade">
+            <blockquote class="testimonial-quote">"As someone with chronic back pain, Daniel's Yin classes have been
+              life-changing. He understands the body in a way that goes far beyond typical yoga instruction."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">R</div>
+              <div>
+                <span class="testimonial-name">Raj Patel</span>
+                <span class="testimonial-detail">Member since 2022</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal-fade">
+            <blockquote class="testimonial-quote">"I tried four other studios before I found Serenity. The space, the
+              people, the teaching — everything feels intentional. It's not just a gym with mats, it's a real
+              community."</blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">S</div>
+              <div>
+                <span class="testimonial-name">Sofia Martinez</span>
+                <span class="testimonial-detail">Member since 2020</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PRICING ═══════════════ -->
+    <section class="pricing section-alt" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-label reveal-fade">Membership</div>
+        <h2 id="pricing-heading" class="section-heading reveal-fade">Simple, Honest Pricing</h2>
+        <p class="section-intro reveal-fade">No contracts, no hidden fees. Just yoga.</p>
+        <div class="pricing-grid">
+          <div class="pricing-card reveal-fade">
+            <h3 class="pricing-tier">Drop-In</h3>
+            <div class="pricing-amount"><span class="pricing-currency">$</span>22</div>
+            <span class="pricing-period">per class</span>
+            <ul class="pricing-features" role="list">
+              <li>Single class access</li>
+              <li>All styles welcome</li>
+              <li>Mat provided</li>
+              <li>Perfect for visitors</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Book a Class</a>
+          </div>
+          <div class="pricing-card pricing-featured reveal-fade">
+            <span class="pricing-badge">Most Popular</span>
+            <h3 class="pricing-tier">Unlimited</h3>
+            <div class="pricing-amount"><span class="pricing-currency">$</span>129</div>
+            <span class="pricing-period">per month</span>
+            <ul class="pricing-features" role="list">
+              <li>Unlimited classes</li>
+              <li>All styles & workshops</li>
+              <li>Guest passes (2/month)</li>
+              <li>10% off retreats</li>
+              <li>Priority booking</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Start Today</a>
+          </div>
+          <div class="pricing-card reveal-fade">
+            <h3 class="pricing-tier">10-Pack</h3>
+            <div class="pricing-amount"><span class="pricing-currency">$</span>180</div>
+            <span class="pricing-period">10 classes</span>
+            <ul class="pricing-features" role="list">
+              <li>$18 per class (save 18%)</li>
+              <li>Valid for 3 months</li>
+              <li>All styles welcome</li>
+              <li>Shareable with a friend</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal-fade">
+            <div class="section-label">Get in Touch</div>
+            <h2 id="contact-heading" class="section-heading">Come Say Hello</h2>
+            <p class="contact-text">Walk-ins are always welcome, but we recommend booking your first class so we can
+              save you a spot and give you a proper welcome.</p>
+            <div class="contact-details">
+              <div class="contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                <div>
+                  <strong>Studio Location</strong>
+                  <span>247 Calm Street, Wellness District<br>Portland, OR 97201</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <div>
+                  <strong>Phone</strong>
+                  <span>(503) 555-0182</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M22 7l-10 7L2 7" />
+                </svg>
+                <div>
+                  <strong>Email</strong>
+                  <span>hello@serenityyoga.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form reveal-fade" id="contact-form" aria-label="Book a class">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Maya Chen" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="maya@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="class-interest">Interested In</label>
+              <select id="class-interest" name="class-interest">
+                <option value="">Choose a class style...</option>
+                <option value="vinyasa">Vinyasa Flow</option>
+                <option value="hatha">Gentle Hatha</option>
+                <option value="yin">Yin & Restore</option>
+                <option value="unsure">Not sure yet — help me choose!</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message (optional)</label>
+              <textarea id="message" name="message" rows="4"
+                placeholder="Any injuries, experience level, or questions..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Book My First Class</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">Serenity</span>
+          <p class="footer-tagline">Movement is medicine.<br>Stillness is home.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-heading">Studio</h4>
+          <ul role="list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#schedule">Classes</a></li>
+            <li><a href="#instructors">Instructors</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-heading">Connect</h4>
+          <ul role="list">
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4 class="footer-heading">Follow Us</h4>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Serenity Yoga Studio. All rights reserved.</span>
+        <span>Crafted with intention.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

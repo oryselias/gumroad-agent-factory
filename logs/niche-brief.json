@@ -3,22 +3,16 @@
   "niches": [
     {
       "stream": "templates",
-      "niche_slug": "tattoo-artist-portfolio",
-      "title": "Tattoo Artist Portfolio Website Template",
-      "audience": "Independent tattoo artists, small tattoo studios, and freelance tattooists who want a professional online presence",
-      "problem": "Most tattoo artists lack a professional website or rely on expensive Wix/Squarespace plans ($23+/month). They need a modern, dark-aesthetic portfolio site with booking integration to attract clients searching 'tattoo artist near me' but don't want to learn web design or pay ongoing fees.",
-      "product_angle": "Modern, dark-themed single-page HTML template with integrated portfolio gallery, artist bio section, service pricing, and Calendly/booking widget. Zero monthly fees, fully customizable, mobile-optimized (60% of tattoo research happens on mobile), and ready to deploy in minutes.",
+      "niche_slug": "yoga-studio-landing",
+      "title": "Yoga Studio Landing Page Template",
+      "audience": "Independent yoga instructors and small studio owners (1-3 instructors)",
+      "problem": "Need a professional web presence but paying $29/month for Wix/Squarespace. Most templates are generic corporate — none feel like wellness/yoga.",
+      "product_angle": "Calming, wellness-focused single-page template with class schedule, instructor bios, and booking CTA. Warm organic aesthetic that feels like stepping into a studio.",
       "evidence": {
-        "competitors": 6,
+        "competitors": 3,
         "avg_competitor_price": 49,
-        "demand_signals": [
-          "Etsy tattoo template seller with 10,900+ sales and 4.8-star rating (3+ years)",
-          "Google search demand for 'tattoo artist website' and 'tattoo portfolio' is high-intent, local search",
-          "Multiple Gumroad sellers offering tattoo templates (Void Tattoo free, Ink Canvas, InkTattoo HTML)",
-          "60% of tattoo client research happens on mobile devices (high conversion potential)",
-          "r/tattoo has 500K+ members discussing artist discovery and portfolios"
-        ],
-        "gap": "Current offerings are platform-dependent (Wix, Canva, Squarespace require ongoing monthly fees or lack modern aesthetics). No minimalist, dark-aesthetic HTML template with built-in booking and artist-friendly customization at $49-$59 price point."
+        "demand_signals": ["r/yoga 485K members", "Etsy yoga templates 2K+ sales", "yoga website template 4.4K monthly searches"],
+        "gap": "Existing templates are either generic corporate or overly minimal. None have: dark/light theme toggle, proper accessibility, or wellness-specific sections like class schedule grids."
       },
       "suggested_price": 59
     }

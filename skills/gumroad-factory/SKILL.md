@@ -1,39 +1,50 @@
 ---
 name: gumroad-factory
-description: Run and maintain the Gumroad product factory workspace on OpenClaw or Codex-style agents. Use when asked to execute the factory, weekly ops, Gumroad publishing, niche research, product generation, approvals, queue-based marketing tasks, or to harden OpenClaw memory/tool behavior for this repository.
+description: Run the Gumroad product factory hybrid pipeline. Use when asked to execute the factory, build products, run QA, publish to Gumroad, or manage the handoff between Claude Code and Antigravity.
 ---
 
-# Gumroad Factory
+# Gumroad Factory (Hybrid Pipeline)
 
-Start every substantial task by reading `AGENTS.md`.
+## Architecture
+Two-workspace pipeline:
+- **Claude Code** (this repo): Research, design specs, copy, QA, publishing
+- **Antigravity** (frontend-studio/): Frontend template builds
+- **Handoff**: `handoff/inbox/` (specs) ↔ `handoff/outbox/` (builds)
 
-On a fresh clone or VPS import:
-1. Run `npm run bootstrap`
-2. Run `npm run validate`
-3. Run `npm run openclaw:validate`
-4. Read `.env.example` before assuming any secret or cost variable names
+## Running the Factory
 
-Use `scripts/run-factory.js` to generate the current runbook before executing a full run or weekly ops cycle.
+### Full Product Run (Templates)
+1. Read `.claude/CLAUDE.md` for pipeline overview
+2. Run steps 1-3 (trend-researcher → ux-researcher → ui-designer) as Claude Code agents
+3. Copy design spec to `handoff/inbox/{slug}-spec.md` for Antigravity
+4. **PAUSE** — Tell user to run Antigravity on the spec
+5. After delivery to `handoff/outbox/{slug}/`, run steps 5-8 (copywriter → brand → legal → reality-checker)
+6. If QA passes, package and publish
 
-For workflow detail, read:
-- `references/workflow.md` for phase order and output locations
-- `references/agent-map.md` for which legacy role brief to open
-- `../../openclaw/README.md` when the task is about OpenClaw hardening, memory hygiene, or safe multi-agent use
+### Full Product Run (Non-Templates)
+Same as above but Step 4 uses Claude Code builder agents directly (no Antigravity handoff).
 
-Use the legacy briefs in `.claude/agents/` as specialist references. Read only the files needed for the current phase.
+### Key References
+- `.claude/agents/lean-factory.md` — Full orchestrator with step-by-step
+- `skills/handoff-protocol/SKILL.md` — Spec format for Antigravity
+- `brand/brand-guidelines.md` — Visual & voice rules
+- `.claude/CLAUDE.md` — Quality standards per stream
 
-OpenClaw hardening rules:
-- Prefer the repo-side `openclaw/workspaces/` layer before changing the global OpenClaw config
-- Keep memory curated; only durable truths belong in `MEMORY.md`
-- Keep `main` narrow and route repo mutation or MCP-backed work to `codex`
-- Use `npm run openclaw:sync -- --target ~/.openclaw/agents --repo-path <repo-path>` to sync the agent workspace templates into an existing OpenClaw install
+### Builder Mapping
+- templates → **Antigravity** (via handoff)
+- planners → planner-builder (Claude Code)
+- prompts → prompt-pack-builder (Claude Code)
+- art → image-prompt-engineer (Claude Code)
+- ebooks → ebook-builder (Claude Code)
 
-Publishing rules:
+### Publishing
 - Prefer `npm run publish -- --listing <path> --dry-run` before a real publish
 - Real publish requires `GUMROAD_ACCESS_TOKEN`
-- If the listing does not declare a concrete artifact path, pass `--file`
+- Templates ship as ZIP (multi-file: HTML + CSS + JS + assets)
 
-Validation rules:
+### Validation Rules
 - Keep JSON logs parseable
-- Create missing directories with `npm run bootstrap` instead of ad hoc shell commands
-- Preserve existing user-created logs and products unless the task explicitly replaces them
+- Verify handoff/outbox delivery before running QA
+- reality-checker must PASS before publish
+- brand-guardian must APPROVE before publish
+- legal-compliance-checker must CLEAR before publish
