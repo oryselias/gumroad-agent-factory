@@ -1,8 +1,12 @@
 {
   "name": "gumroad-agent-factory",
   "version": "2.0.0",
-  "description": "Autonomous 26-agent Gumroad product factory — research, build, brand, publish, market, iterate",
+  "description": "Portable Gumroad product factory workspace for OpenClaw and Codex-style agents",
   "scripts": {
+    "bootstrap": "node scripts/bootstrap-workspace.js",
+    "validate": "node scripts/validate-workspace.js",
+    "openclaw:validate": "node scripts/validate-openclaw-workspaces.js",
+    "openclaw:sync": "node scripts/sync-openclaw-workspaces.js",
     "factory": "node scripts/run-factory.js",
     "weekly": "node scripts/run-factory.js --weekly",
     "dry-run": "node scripts/run-factory.js --dry-run",

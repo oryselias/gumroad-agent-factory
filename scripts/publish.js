@@ -1,6 +1,3 @@
-// scripts/publish.js
-// End-to-end: take a product file + listing JSON → live on Gumroad
-
 import { createProduct, uploadFile, publishProduct, getProduct } from './gumroad-api.js';
 import fs from 'fs';
 import path from 'path';
@@ -10,7 +7,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const LOG_FILE = path.join(__dirname, '../logs/published.json');
 
-// ── LOAD LOG ─────────────────────────────────────────────────────────────────
 function loadLog() {
   if (!fs.existsSync(LOG_FILE)) {
     fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true });
@@ -19,37 +15,43 @@ function loadLog() {
   return JSON.parse(fs.readFileSync(LOG_FILE, 'utf8'));
 }
 
-// ── SAVE LOG ──────────────────────────────────────────────────────────────────
 function appendLog(entry) {
   const log = loadLog();
   log.push(entry);
   fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2));
 }
 
-// ── CHECK DUPLICATE ───────────────────────────────────────────────────────────
 function isDuplicate(niche) {
   const log = loadLog();
-  return log.some(p => p.niche === niche);
+  return log.some(product => product.niche === niche && product.status !== 'failed');
 }
 
-// ── MAIN PUBLISH FLOW ─────────────────────────────────────────────────────────
-/**
- * Publish a product to Gumroad.
- * 
- * @param {object} listing - From the copywriter agent
- *   { title, description, price, tags, stream, niche }
- * @param {string} filePath - Path to the product file
- * @returns {object} Published product info
- */
-export async function publishToGumroad(listing, filePath) {
+function resolveProductPath(listing) {
+  const extension = listing.file_extension || '';
+  if (!listing.stream || !listing.niche || !extension) {
+    return null;
+  }
+
+  return path.join(__dirname, `../products/${listing.stream}/${listing.niche}${extension}`);
+}
+
+function validatePublishInput(listing, filePath) {
   const { title, description, price, tags, stream, niche } = listing;
 
-  // ── VALIDATIONS ─────────────────────────────────────────────────────────
-  console.log(`\n📦 Publishing: ${title}`);
-  console.log(`   Stream: ${stream} | Niche: ${niche} | Price: $${price}`);
+  if (!title || !description || !stream || !niche) {
+    throw new Error('Listing must include title, description, stream, and niche.');
+  }
+
+  if (!Array.isArray(tags)) {
+    throw new Error('Listing tags must be an array.');
+  }
+
+  if (typeof price !== 'number') {
+    throw new Error('Listing price must be a number.');
+  }
 
   if (isDuplicate(niche)) {
-    throw new Error(`Duplicate niche detected: "${niche}" — already in catalog`);
+    throw new Error(`Duplicate niche detected: "${niche}" is already in logs/published.json.`);
   }
 
   if (!fs.existsSync(filePath)) {
@@ -62,63 +64,133 @@ export async function publishToGumroad(listing, filePath) {
   }
 
   if (title.length > 100) {
-    console.warn(`⚠️  Title is long (${title.length} chars) — consider shortening`);
+    console.warn(`Title is long (${title.length} chars). Consider shortening it before publishing.`);
   }
 
-  // ── PUBLISH SEQUENCE ────────────────────────────────────────────────────
+  return {
+    title,
+    description,
+    price,
+    tags,
+    stream,
+    niche,
+    filePath,
+    fileSize,
+  };
+}
+
+function parseArgs(argv) {
+  const args = { dryRun: argv.includes('--dry-run') };
+
+  const listingIdx = argv.indexOf('--listing');
+  if (listingIdx >= 0 && argv[listingIdx + 1]) {
+    args.listingPath = argv[listingIdx + 1];
+  }
+
+  const fileIdx = argv.indexOf('--file');
+  if (fileIdx >= 0 && argv[fileIdx + 1]) {
+    args.filePath = argv[fileIdx + 1];
+  }
+
+  return args;
+}
+
+export async function publishToGumroad(listing, filePath, options = {}) {
+  const validated = validatePublishInput(listing, filePath);
+
+  console.log(`
+Publishing: ${validated.title}`);
+  console.log(`Stream: ${validated.stream} | Niche: ${validated.niche} | Price: $${validated.price}`);
+
+  if (options.dryRun) {
+    return {
+      ...validated,
+      status: 'dry_run',
+      validated_at: new Date().toISOString(),
+    };
+  }
+
   let product;
 
   try {
-    // Step 1: Create draft
-    product = await createProduct({ name: title, description, price, tags });
+    product = await createProduct({
+      name: validated.title,
+      description: validated.description,
+      price: validated.price,
+      tags: validated.tags,
+    });
 
-    // Step 2: Upload file
-    await uploadFile(product.id, filePath);
+    await uploadFile(product.id, validated.filePath);
 
-    // Step 3: Publish
     const published = await publishProduct(product.id);
-
-    // Step 4: Verify
     const verified = await getProduct(product.id);
     if (!verified.published) {
-      throw new Error('Product created but not published — check Gumroad dashboard');
+      throw new Error('Product created but not published. Check the Gumroad dashboard.');
     }
 
-    // Step 5: Log success
     const logEntry = {
       id: product.id,
-      title,
-      stream,
-      niche,
-      price,
+      title: validated.title,
+      stream: validated.stream,
+      niche: validated.niche,
+      price: validated.price,
       url: `https://gumroad.com/l/${published.short_url}`,
-      file: filePath,
+      file: validated.filePath,
       published_at: new Date().toISOString(),
       sales: 0,
       revenue: 0,
     };
     appendLog(logEntry);
 
-    console.log(`\n🎉 SUCCESS!`);
-    console.log(`   URL: ${logEntry.url}`);
-    console.log(`   ID:  ${product.id}`);
+    console.log(`Success: ${logEntry.url}`);
+    console.log(`Product ID: ${product.id}`);
 
     return logEntry;
-
   } catch (err) {
-    console.error(`\n❌ PUBLISH FAILED: ${err.message}`);
-
-    // Log failure for tracking
+    console.error(`Publish failed: ${err.message}`);
     appendLog({
       id: product?.id || null,
-      title,
-      stream,
-      niche,
+      title: validated.title,
+      stream: validated.stream,
+      niche: validated.niche,
       status: 'failed',
       error: err.message,
       attempted_at: new Date().toISOString(),
     });
-
     throw err;
   }
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+
+  if (!args.listingPath) {
+    throw new Error('Usage: node scripts/publish.js --listing <path> [--file <path>] [--dry-run]');
+  }
+
+  const listingPath = path.resolve(process.cwd(), args.listingPath);
+  const listing = JSON.parse(fs.readFileSync(listingPath, 'utf8'));
+  const filePath = args.filePath
+    ? path.resolve(process.cwd(), args.filePath)
+    : resolveProductPath(listing);
+
+  if (!filePath) {
+    throw new Error('Could not infer the product artifact path. Pass --file explicitly.');
+  }
+
+  const result = await publishToGumroad(listing, filePath, { dryRun: args.dryRun });
+
+  if (args.dryRun) {
+    console.log('Dry run passed.');
+    console.log(`Artifact: ${result.filePath}`);
+    console.log(`Size: ${result.fileSize} bytes`);
+  }
+}
+
+const entryFile = process.argv[1] || '';
+if (entryFile.includes('publish.js')) {
+  main().catch(err => {
+    console.error(err.message);
+    process.exit(1);
+  });
 }

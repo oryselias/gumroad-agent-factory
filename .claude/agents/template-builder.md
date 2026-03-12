@@ -21,6 +21,12 @@ I make ZERO independent design decisions. The design spec is law. I implement ev
 - **Read:** `products/templates/{niche-slug}-buyer-research.md` — buyer persona, positioning
 - **Read:** `products/templates/{niche-slug}-design-spec.md` — THE SOURCE OF TRUTH. Implement verbatim.
 
+## Input
+
+- **Read:** `logs/niche-brief.json` — extract the templates stream niche entry
+- **Read:** `products/templates/{niche-slug}-buyer-research.md` — buyer persona, competitor weaknesses, positioning
+- **Read:** `products/templates/{niche-slug}-design-spec.md` — aesthetic direction, fonts, colors, spacing, motion (this is the source of truth — do NOT make independent design decisions)
+
 ## Build Process
 
 1. Read all inputs. Internalize the design spec completely.
@@ -202,6 +208,12 @@ Optional (add if relevant to niche):
 
 - **File:** `products/templates/{niche-slug}.html` — complete single-file template
 - **File:** `products/templates/{niche-slug}-listing.json` — listing metadata
+
+## Output
+
+- **File:** `products/templates/{niche-slug}.html` — complete single-file template
+- **File:** `products/templates/{niche-slug}-listing.json` — listing metadata for copywriter
+- **Downstream consumers:** whimsy-injector (adds micro-interactions), copywriter (writes listing copy), brand-guardian (brand check), reality-checker (QA)
 
 ## Turn Budget
 

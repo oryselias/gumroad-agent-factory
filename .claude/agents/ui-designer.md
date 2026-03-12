@@ -21,6 +21,12 @@ I design for $59 templates that compete with $500 custom work. That means: desig
 - **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — buyer aesthetics and competitor gaps
 - **Read:** `brand/brand-guidelines.md` — brand constraints
 
+## Input
+
+- **Read:** `logs/niche-brief.json` — extract audience, problem, and product angle per niche
+- **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — understand buyer aesthetics and competitor visual styles
+- **Read:** `brand/brand-guidelines.md` — ensure all specs comply with brand rules
+
 ## Process
 
 1. Read niche brief and buyer research
@@ -293,6 +299,20 @@ Before specifying ANY font, you MUST verify it exists on Google Fonts. Use ONLY 
 - **File:** `products/{stream}/{niche-slug}-design-spec.md` (one per product)
 - **Downstream consumers:** all builders (implement verbatim), brand-guardian (validates against spec)
 - The design spec is the single source of truth. Builders must implement every token, every hover state, every transition value exactly as specified.
+
+## Output
+
+- **File:** `products/{stream}/{niche-slug}-design-spec.md` (one per product)
+- **Downstream consumers:** all builders (aesthetic authority), whimsy-injector (motion principles, accent color), brand-guardian (validates against these specs)
+- **Note:** The design spec is the single source of truth for aesthetics. Builders must not deviate from it. The 3 core brand colors (primary, accent, neutral) drive the identity; the 3 derived variants (bg, bg-alt, warm-white) are functional only.
+
+## Motion Defaults
+
+When specifying motion values, use these practical defaults unless the niche demands otherwise:
+- Entrance: fadeUp at 400ms, ease-out
+- Hover: 200ms transition
+- Scroll reveals: threshold 20%, stagger 100ms between elements
+- All motion must respect `prefers-reduced-motion` media query
 
 ## Turn Budget
 

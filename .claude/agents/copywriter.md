@@ -22,6 +22,11 @@ Copy quality directly impacts conversion. I run on sonnet because $59 templates 
 - **Read:** `products/{stream}/{niche-slug}-listing.json` — the builder's initial listing metadata (title, price, stream, niche, whats_included)
 - **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — buyer language, positioning statement, keywords, competitor weaknesses
 
+## Input
+
+- **Read:** `products/{stream}/{niche-slug}-listing.json` — the builder's initial listing metadata (title, price, stream, niche, whats_included)
+- **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — buyer language, positioning statement, keywords, competitor weaknesses
+
 ## Process
 
 1. Read the listing brief AND buyer research

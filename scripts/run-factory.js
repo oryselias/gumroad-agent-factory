@@ -1,101 +1,35 @@
-// scripts/run-factory.js
-// Gumroad Factory — Main Orchestrator
-// Run with: node scripts/run-factory.js [--stream <type>] [--dry-run] [--weekly]
-
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { bootstrapWorkspace } from './bootstrap-workspace.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Parse CLI args
 const args = process.argv.slice(2);
 const DRY_RUN = args.includes('--dry-run');
 const WEEKLY = args.includes('--weekly');
 const streamIdx = args.indexOf('--stream');
 const STREAM = streamIdx >= 0 && args[streamIdx + 1] ? args[streamIdx + 1] : 'all';
 
-const PUBLISHED_LOG = path.join(__dirname, '../logs/published.json');
+const ROOT = path.join(__dirname, '..');
+const PUBLISHED_LOG = path.join(ROOT, 'logs/published.json');
+const FACTORY_RUNBOOK = path.join(ROOT, 'logs/factory-runbook.md');
+const WEEKLY_RUNBOOK = path.join(ROOT, 'logs/weekly-runbook.md');
 
-function loadJSON(filepath, fallback = []) {
-  try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
-  catch { return fallback; }
+function loadJson(filepath, fallback = []) {
+  try {
+    return JSON.parse(fs.readFileSync(filepath, 'utf8'));
+  } catch {
+    return fallback;
+  }
 }
-
-function printBanner() {
-  console.log(`
-========================================
-  GUMROAD PRODUCT FACTORY
-  26-Agent Autonomous Revenue System
-========================================
-Mode: ${DRY_RUN ? 'DRY RUN (no publish)' : 'LIVE'}
-Stream: ${STREAM}
-${WEEKLY ? 'Weekly ops mode' : 'Full production run'}
-`);
-}
-
-function printPhase(n, name, agents) {
-  console.log(`\n${'─'.repeat(50)}`);
-  console.log(`PHASE ${n}: ${name}`);
-  console.log(`Agents: ${agents.join(', ')}`);
-  console.log('─'.repeat(50));
-}
-
-function getPhasePrompt(phase) {
-  const prompts = {
-    research: `Activate trend-researcher. Read logs/published.json to avoid duplicates,
-then find 5 hot niches across all 5 product streams (templates, planners, art, prompts, ebooks).
-Output to logs/niche-brief.json.`,
-
-    ux_validate: `For each niche in logs/niche-brief.json, activate ux-researcher
-to validate buyer demand and competitor landscape.
-Save products/{stream}/{niche-slug}-buyer-research.md per niche.`,
-
-    design: `For each niche, activate ui-designer to create design specs.
-Read the niche brief and buyer research.
-Output products/{stream}/{niche-slug}-design-spec.md per product.`,
-
-    build_templates: `Activate template-builder for any template niches.
-Read design-spec.md and buyer-research.md. Build the full HTML template.
-Then activate whimsy-injector to add personality touches.`,
-
-    build_planners: `Activate planner-builder for any planner niches.
-Read design-spec.md and buyer-research.md. Build the full Notion spec.`,
-
-    build_prompts: `Activate prompt-pack-builder for any prompt pack niches.
-Read buyer-research.md. Build the full prompt library (50+ prompts).`,
-
-    build_art: `Activate image-prompt-engineer for any art pack niches.
-Read design-spec.md. Generate 12 coherent Midjourney prompts.`,
-
-    build_ebooks: `Activate ebook-builder for any ebook niches.
-Read buyer-research.md. Write the full guide (1,500+ words).`,
-
-    brand_qa: `Activate brand-guardian to check all built products against brand guidelines.
-Then activate legal-compliance-checker on all listing JSONs.
-Then activate reality-checker for final QA gate. Nothing proceeds without PASS.`,
-
-    copy: `Activate copywriter for all products that passed QA.
-Write title, description, bullets, FAQ, and tags for each listing JSON.`,
-
-    publish: `${DRY_RUN ? '[DRY RUN - skip this step]' :
-      'Activate gumroad-publisher for each approved product. Run node scripts/publish.js per product. Log live URLs to logs/published.json.'}`,
-
-    marketing: `For each published product:
-1. Activate twitter-engager — write launch thread to logs/twitter-queue/
-2. Activate tiktok-strategist — write 3 video scripts to logs/tiktok-queue/
-3. Queue reddit-community-builder for 24h post-launch
-4. Queue content-creator for 48h post-launch`,
-  };
-
-  return prompts[phase] || `No prompt defined for phase: ${phase}`;
-}
-
-const ALL_STREAMS = ['templates', 'planners', 'prompts', 'art', 'ebooks'];
 
 function shouldRunPhase(phaseId) {
-  if (STREAM === 'all') return true;
+  if (STREAM === 'all') {
+    return true;
+  }
+
   const streamPhases = {
     build_templates: 'templates',
     build_planners: 'planners',
@@ -103,96 +37,227 @@ function shouldRunPhase(phaseId) {
     build_art: 'art',
     build_ebooks: 'ebooks',
   };
-  // Non-build phases always run; build phases only run if stream matches
-  if (!streamPhases[phaseId]) return true;
+
+  if (!streamPhases[phaseId]) {
+    return true;
+  }
+
   return streamPhases[phaseId] === STREAM;
 }
 
-async function runFullFactory() {
-  printBanner();
+function factoryPhases() {
+  return [
+    {
+      id: 'research',
+      name: 'Market Research',
+      agents: ['trend-researcher'],
+      output: 'logs/niche-brief.json',
+      prompt: 'Read `.claude/agents/trend-researcher.md`, avoid duplicates from `logs/published.json`, and write one validated niche per stream.',
+    },
+    {
+      id: 'ux_validate',
+      name: 'Buyer Research',
+      agents: ['ux-researcher'],
+      output: 'products/{stream}/{niche-slug}-buyer-research.md',
+      prompt: 'Read `.claude/agents/ux-researcher.md` and create buyer research for each active niche.',
+    },
+    {
+      id: 'design',
+      name: 'Design Direction',
+      agents: ['ui-designer'],
+      output: 'products/{stream}/{niche-slug}-design-spec.md',
+      prompt: 'Read `.claude/agents/ui-designer.md` and create a design spec for each active niche.',
+    },
+    {
+      id: 'build_templates',
+      name: 'Build Templates',
+      agents: ['template-builder', 'frontend-developer', 'whimsy-injector'],
+      output: 'products/templates/{niche-slug}.html and listing JSON',
+      prompt: 'Read `.claude/agents/template-builder.md`, then `.claude/agents/frontend-developer.md`, then `.claude/agents/whimsy-injector.md`. Build the template, polish code quality, inject personality, and write listing metadata.',
+    },
+    {
+      id: 'build_planners',
+      name: 'Build Planners',
+      agents: ['planner-builder'],
+      output: 'products/planners/{niche-slug}.md and listing JSON',
+      prompt: 'Read `.claude/agents/planner-builder.md` and build the planner artifact plus listing metadata.',
+    },
+    {
+      id: 'build_prompts',
+      name: 'Build Prompt Packs',
+      agents: ['prompt-pack-builder'],
+      output: 'products/prompts/{niche-slug}.* and listing JSON',
+      prompt: 'Read `.claude/agents/prompt-pack-builder.md` and create the prompt pack plus listing metadata.',
+    },
+    {
+      id: 'build_art',
+      name: 'Build Art Packs',
+      agents: ['image-prompt-engineer'],
+      output: 'products/art/{niche-slug}.* and listing JSON',
+      prompt: 'Read `.claude/agents/image-prompt-engineer.md` and create the art pack brief plus listing metadata.',
+    },
+    {
+      id: 'build_ebooks',
+      name: 'Build eBooks',
+      agents: ['ebook-builder'],
+      output: 'products/ebooks/{niche-slug}.md and listing JSON',
+      prompt: 'Read `.claude/agents/ebook-builder.md` and create the ebook artifact plus listing metadata.',
+    },
+    {
+      id: 'copy',
+      name: 'Listing Copy',
+      agents: ['copywriter'],
+      output: 'products/{stream}/{niche-slug}-listing.json',
+      prompt: 'Read `.claude/agents/copywriter.md` and overwrite each listing JSON with final sales copy.',
+    },
+    {
+      id: 'brand_qa',
+      name: 'Brand, Legal, and QA',
+      agents: ['brand-guardian', 'legal-compliance-checker', 'reality-checker'],
+      output: 'logs/approvals/{niche-slug}-*.md',
+      prompt: 'Read the three approval briefs and produce brand, legal, and QA verdict files. Do not continue unless QA says PASS.',
+    },
+    {
+      id: 'publish',
+      name: 'Publish to Gumroad',
+      agents: ['gumroad-publisher'],
+      output: 'logs/published.json',
+      prompt: DRY_RUN
+        ? 'Skip live publishing. Instead, run `npm run publish -- --listing <path> --dry-run` for each approved listing.'
+        : 'Read `.claude/agents/gumroad-publisher.md` and publish each approved listing with `npm run publish -- --listing <path> [--file <path>]`.',
+    },
+    {
+      id: 'marketing',
+      name: 'Launch Marketing',
+      agents: ['twitter-engager', 'reddit-community-builder', 'tiktok-strategist', 'content-creator'],
+      output: 'queue files under logs/',
+      prompt: 'Write draft launch content only. Save all outputs into the queue folders in `logs/` for human review.',
+    },
+  ];
+}
 
-  const published = loadJSON(PUBLISHED_LOG);
-  console.log(`\nExisting catalog: ${published.length} products`);
-  console.log(`Streams: ${STREAM === 'all' ? ALL_STREAMS.join(', ') : STREAM}\n`);
+function weeklyPhases() {
+  return [
+    {
+      name: 'Sales Analytics',
+      agents: ['analytics-tracker'],
+      output: 'logs/analytics.json',
+      prompt: 'Run `npm run analytics`, then read `.claude/agents/analytics-tracker.md` for interpretation and follow-up notes.',
+    },
+    {
+      name: 'Finance',
+      agents: ['finance-tracker'],
+      output: 'logs/finance.json',
+      prompt: 'Run `npm run finance`, then read `.claude/agents/finance-tracker.md` for margin and cost guidance.',
+    },
+    {
+      name: 'Experiments',
+      agents: ['experiment-tracker'],
+      output: 'logs/growth-experiments.md',
+      prompt: 'Review experiments and analytics, conclude mature tests, and propose the next pricing or bundling move.',
+    },
+    {
+      name: 'Customer Feedback',
+      agents: ['feedback-synthesizer'],
+      output: 'logs/feedback/',
+      prompt: 'Summarize review or customer feedback signals into dated markdown files under `logs/feedback/`.',
+    },
+    {
+      name: 'Support',
+      agents: ['support-responder'],
+      output: 'logs/support-queue/',
+      prompt: 'Draft support and refund responses into `logs/support-queue/` for human review.',
+    },
+    {
+      name: 'CEO Briefing',
+      agents: ['executive-summary-generator'],
+      output: 'logs/weekly-report.md',
+      prompt: 'Summarize analytics, finance, experiments, and feedback into a short operating memo.',
+    },
+  ];
+}
 
-  const phases = [
-    { id: 'research', name: 'Market Research', agents: ['trend-researcher'] },
-    { id: 'ux_validate', name: 'UX Validation', agents: ['ux-researcher'] },
-    { id: 'design', name: 'Design Direction', agents: ['ui-designer'] },
-    { id: 'build_templates', name: 'Build Templates', agents: ['template-builder', 'whimsy-injector'] },
-    { id: 'build_planners', name: 'Build Planners', agents: ['planner-builder'] },
-    { id: 'build_prompts', name: 'Build Prompt Packs', agents: ['prompt-pack-builder'] },
-    { id: 'build_art', name: 'Build Art Packs', agents: ['image-prompt-engineer'] },
-    { id: 'build_ebooks', name: 'Build eBooks', agents: ['ebook-builder'] },
-    { id: 'brand_qa', name: 'Brand + Legal + QA Gate', agents: ['brand-guardian', 'legal-compliance-checker', 'reality-checker'] },
-    { id: 'copy', name: 'Listing Copy', agents: ['copywriter'] },
-    { id: 'publish', name: 'Publish to Gumroad', agents: ['gumroad-publisher'] },
-    { id: 'marketing', name: 'Launch Marketing', agents: ['twitter-engager', 'tiktok-strategist'] },
+function formatFactoryRunbook(publishedCount) {
+  const lines = [
+    '# Factory Runbook',
+    '',
+    `Generated: ${new Date().toISOString()}`,
+    `Mode: ${DRY_RUN ? 'dry-run' : 'live'}`,
+    `Stream: ${STREAM}`,
+    `Catalog size: ${publishedCount}`,
+    '',
+    '## OpenClaw Prompt',
+    '',
+    '```text',
+    `Run the Gumroad factory for stream "${STREAM}" in ${DRY_RUN ? 'dry-run' : 'live'} mode.`,
+    'Follow AGENTS.md, use the gumroad-factory skill, and read only the legacy role briefs needed for each phase.',
+    'Write all outputs back into this repository.',
+    '```',
+    '',
+    '## Steps',
+    '',
   ];
 
-  let phaseNum = 0;
-  for (const phase of phases) {
-    if (!shouldRunPhase(phase.id)) continue;
-    phaseNum++;
-    printPhase(phaseNum, phase.name, phase.agents);
-    console.log('\nPrompt for Claude Code:');
-    console.log('─'.repeat(40));
-    console.log(getPhasePrompt(phase.id));
-    console.log('─'.repeat(40));
+  let index = 1;
+  for (const phase of factoryPhases()) {
+    if (!shouldRunPhase(phase.id)) {
+      continue;
+    }
+
+    lines.push(`${index}. **${phase.name}**`);
+    lines.push(`   Agents: ${phase.agents.join(', ')}`);
+    lines.push(`   Output: ${phase.output}`);
+    lines.push(`   Action: ${phase.prompt}`);
+    lines.push('');
+    index += 1;
   }
 
-  console.log(`
-========================================
-  FACTORY RUN PLAN COMPLETE
-
-  Next steps:
-  1. Execute each phase in Claude Code
-  2. Review logs/published.json
-  3. Run weekly ops in 7 days:
-     npm run weekly
-========================================
-`);
+  return lines.join('\n');
 }
 
-async function runWeeklyOps() {
-  printBanner();
-  console.log('WEEKLY OPS MODE\n');
-
-  const weeklyPhases = [
-    { name: 'Sales Analytics', agents: ['analytics-tracker'],
-      prompt: 'Activate analytics-tracker. Run node scripts/analytics.js. Classify all products as winners/attention-needed/cut. Write report to logs/.' },
-    { name: 'Finance P&L', agents: ['finance-tracker'],
-      prompt: 'Activate finance-tracker. Run node scripts/finance.js. Calculate weekly P&L. Flag any profitability issues.' },
-    { name: 'A/B Experiments', agents: ['experiment-tracker'],
-      prompt: 'Activate experiment-tracker. Review logs/growth-experiments.md and logs/analytics.json. Conclude any experiments with 14+ days data. Design next experiment.' },
-    { name: 'Customer Feedback', agents: ['feedback-synthesizer'],
-      prompt: 'Activate feedback-synthesizer. Read logs/analytics.json for products with 5+ reviews. Extract improvement signals. Save to logs/feedback/.' },
-    { name: 'Growth Strategy', agents: ['growth-hacker'],
-      prompt: 'Activate growth-hacker. Review logs/analytics.json and logs/finance.json. Identify top bundle/upsell/pricing opportunity. Save recommendations to logs/growth-experiments.md.' },
-    { name: 'Support Queue', agents: ['support-responder'],
-      prompt: 'Activate support-responder. Review any pending messages in logs/support-queue/. Draft responses. Log feature requests.' },
-    { name: 'CEO Briefing', agents: ['executive-summary-generator'],
-      prompt: 'Activate executive-summary-generator. Read all weekly reports (analytics.json, finance.json, growth-experiments.md, feedback/). Write the weekly briefing to logs/weekly-report.md.' },
+function formatWeeklyRunbook() {
+  const lines = [
+    '# Weekly Ops Runbook',
+    '',
+    `Generated: ${new Date().toISOString()}`,
+    '',
+    '## OpenClaw Prompt',
+    '',
+    '```text',
+    'Run the Gumroad weekly ops cycle in this workspace.',
+    'Follow AGENTS.md, use the gumroad-factory skill, and update the logs in place.',
+    '```',
+    '',
+    '## Steps',
+    '',
   ];
 
-  weeklyPhases.forEach((phase, i) => {
-    printPhase(i + 1, phase.name, phase.agents);
-    console.log('\nPrompt for Claude Code:');
-    console.log('─'.repeat(40));
-    console.log(phase.prompt);
-    console.log('─'.repeat(40));
+  weeklyPhases().forEach((phase, index) => {
+    lines.push(`${index + 1}. **${phase.name}**`);
+    lines.push(`   Agents: ${phase.agents.join(', ')}`);
+    lines.push(`   Output: ${phase.output}`);
+    lines.push(`   Action: ${phase.prompt}`);
+    lines.push('');
   });
+
+  return lines.join('\n');
 }
 
-// Entry point
-if (WEEKLY) {
-  runWeeklyOps().catch(err => {
-    console.error('Weekly ops failed:', err.message);
-    process.exit(1);
-  });
-} else {
-  runFullFactory().catch(err => {
-    console.error('Factory run failed:', err.message);
-    process.exit(1);
-  });
+function main() {
+  bootstrapWorkspace();
+
+  const published = loadJson(PUBLISHED_LOG, []);
+
+  if (WEEKLY) {
+    const runbook = formatWeeklyRunbook();
+    fs.writeFileSync(WEEKLY_RUNBOOK, `${runbook}\n`);
+    console.log(`Weekly runbook written to ${WEEKLY_RUNBOOK}`);
+    return;
+  }
+
+  const runbook = formatFactoryRunbook(published.length);
+  fs.writeFileSync(FACTORY_RUNBOOK, `${runbook}\n`);
+  console.log(`Factory runbook written to ${FACTORY_RUNBOOK}`);
 }
+
+main();

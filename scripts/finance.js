@@ -1,9 +1,9 @@
-// scripts/finance.js
-// P&L calculation: Gumroad revenue vs. API + tool costs
-
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,15 +11,11 @@ const __dirname = path.dirname(__filename);
 const FINANCE_LOG = path.join(__dirname, '../logs/finance.json');
 const ANALYTICS_LOG = path.join(__dirname, '../logs/analytics.json');
 
-// Known costs (update monthly)
-const MONTHLY_COSTS = {
-  anthropic_api_per_run: 1.50,  // estimate per full factory run
-  notion: 0,                     // free tier
-  midjourney: 10,                // Basic plan
-  other: 0
-};
-
-const GUMROAD_FEE_RATE = 0.10; // 10% standard
+const MODEL_PROVIDER_NAME = process.env.MODEL_PROVIDER_NAME || 'OpenClaw';
+const MODEL_COST_PER_FACTORY_RUN = Number(process.env.MODEL_COST_PER_FACTORY_RUN || 1.5);
+const ART_TOOL_MONTHLY_COST = Number(process.env.ART_TOOL_MONTHLY_COST || 10);
+const OTHER_TOOL_MONTHLY_COST = Number(process.env.OTHER_TOOL_MONTHLY_COST || 0);
+const GUMROAD_FEE_RATE = Number(process.env.GUMROAD_FEE_RATE || 0.10);
 
 function loadJSON(filepath, fallback = []) {
   try {
@@ -36,19 +32,18 @@ function saveJSON(filepath, data) {
 }
 
 function calculatePnL(salesData, runsThisWeek = 1) {
-  // Use revenue_total from analytics if available, otherwise calculate from price * sales_total
-  const gross = salesData.reduce((sum, s) => {
-    if (typeof s.revenue_total === 'number') return sum + s.revenue_total;
-    const price = s.price || 0;
-    const quantity = s.sales_total || s.quantity || 0;
+  const gross = salesData.reduce((sum, sale) => {
+    if (typeof sale.revenue_total === 'number') return sum + sale.revenue_total;
+    const price = sale.price || 0;
+    const quantity = sale.sales_total || sale.quantity || 0;
     return sum + (price * quantity);
   }, 0);
 
   const gumroadFees = gross * GUMROAD_FEE_RATE;
   const netRevenue = gross - gumroadFees;
 
-  const apiCosts = MONTHLY_COSTS.anthropic_api_per_run * runsThisWeek;
-  const toolCosts = (MONTHLY_COSTS.midjourney + MONTHLY_COSTS.other) / 4; // weekly
+  const apiCosts = MODEL_COST_PER_FACTORY_RUN * runsThisWeek;
+  const toolCosts = (ART_TOOL_MONTHLY_COST + OTHER_TOOL_MONTHLY_COST) / 4;
   const totalCosts = apiCosts + toolCosts;
 
   const netProfit = netRevenue - totalCosts;
@@ -72,18 +67,19 @@ function calculatePnL(salesData, runsThisWeek = 1) {
 
 function buildFlags(netProfit, margin, salesData) {
   const flags = [];
-  if (margin < 40 && margin !== 0) flags.push('Margin below 40% — review API costs and pricing');
-  if (netProfit < 0) flags.push('Negative profit this week — factory costs exceed revenue');
+  if (margin < 40 && margin !== 0) flags.push('Margin below 40%. Review runtime costs and pricing.');
+  if (netProfit < 0) flags.push('Negative profit this week. Factory costs exceed revenue.');
 
-  const zeroSales = salesData.filter(p => {
-    const totalSales = p.sales_total || p.total_sales || 0;
-    const daysLive = p.days_live || 0;
+  const zeroSales = salesData.filter(product => {
+    const totalSales = product.sales_total || product.total_sales || 0;
+    const daysLive = product.days_live || 0;
     return totalSales === 0 && daysLive >= 30;
   });
-  zeroSales.forEach(p => {
-    const name = p.title || p.name || 'Unknown product';
-    const days = p.days_live || 0;
-    flags.push(`"${name}" — 0 sales after ${days} days. Consider cutting.`);
+
+  zeroSales.forEach(product => {
+    const name = product.title || product.name || 'Unknown product';
+    const days = product.days_live || 0;
+    flags.push(`"${name}" has 0 sales after ${days} days. Consider cutting.`);
   });
 
   return flags;
@@ -91,25 +87,27 @@ function buildFlags(netProfit, margin, salesData) {
 
 function generateReport(pnl) {
   return `
-## Finance Report — ${pnl.week}
+## Finance Report - ${pnl.week}
 
 ### Revenue
 | Item | Amount |
 |------|--------|
 | Gross Revenue | $${pnl.gross} |
-| Gumroad Fees (10%) | -$${pnl.gumroad_fees} |
+| Gumroad Fees (${(GUMROAD_FEE_RATE * 100).toFixed(0)}%) | -$${pnl.gumroad_fees} |
 | Net Revenue | $${pnl.net_revenue} |
 
 ### Costs
 | Item | Amount |
 |------|--------|
-| Anthropic API | $${pnl.costs.api} |
+| ${MODEL_PROVIDER_NAME} runtime | $${pnl.costs.api} |
 | Tool Subscriptions | $${pnl.costs.tools} |
 | **Total Costs** | **$${pnl.costs.total}** |
 
 ### **Net Profit: $${pnl.net_profit} (${pnl.margin_pct}% margin)**
 
-${pnl.flags.length > 0 ? '### Flags\n' + pnl.flags.map(f => `- ${f}`).join('\n') : '### No flags — healthy operation'}
+${pnl.flags.length > 0 ? '### Flags
+' + pnl.flags.map(flag => `- ${flag}`).join('
+') : '### No flags - healthy operation'}
 `;
 }
 
@@ -125,7 +123,6 @@ async function main() {
   const pnl = calculatePnL(analytics, 1);
   const report = generateReport(pnl);
 
-  // Append to finance log
   const financeLog = loadJSON(FINANCE_LOG);
   financeLog.push(pnl);
   saveJSON(FINANCE_LOG, financeLog);
