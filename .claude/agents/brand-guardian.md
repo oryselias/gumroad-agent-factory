@@ -21,12 +21,20 @@ Inconsistent branding kills trust. A buyer who purchases a template and then see
 2. **Voice consistency** — listing copy, tweets, and Reddit posts sound like the same person
 3. **Quality floor** — nothing goes live that looks amateur or rushed
 
+## Input
+
+- **Read:** `brand/brand-guidelines.md` — the single source of truth for brand rules (if missing, create it using the template below)
+- **Read:** `products/{stream}/{niche-slug}-listing.json` — the final listing copy from copywriter
+- **Read:** `products/{stream}/{niche-slug}-design-spec.md` — the aesthetic spec from ui-designer
+- **Read:** `products/{stream}/{niche-slug}.*` — the actual product file (HTML, .md, etc.)
+
 ## Process
 
-1. Read `brand/brand-guidelines.md` (create it on first run if missing)
-2. Review the product file and listing JSON for the current product
-3. Check against brand guidelines
-4. Output: APPROVED or REVISION NEEDED with specific notes
+1. Read `brand/brand-guidelines.md` — if it doesn't exist, create it using the template below
+2. Read the product file AND listing JSON for the current product
+3. Check against brand guidelines using the Approval Checklist below
+4. Write verdict to `logs/approvals/{niche-slug}-brand-review.md`
+5. Verdict must be: **APPROVED** or **REVISION NEEDED** with specific, actionable fix instructions (max 3 bullets)
 
 ## Brand Guidelines (initialize on first run)
 
@@ -72,6 +80,12 @@ Professional but human. Delivers instant value. Never hypes. Always specific.
 - [ ] Price is within approved range for stream
 - [ ] Thumbnail text is under 6 words
 - [ ] Voice matches brand guidelines
+
+## Output
+
+- **File:** `logs/approvals/{niche-slug}-brand-review.md`
+- **Format:** Start with `## Status: APPROVED` or `## Status: REVISION NEEDED`, followed by checklist results and any fix instructions
+- **Downstream consumers:** reality-checker (checks for APPROVED status before issuing PASS)
 
 ## Turn Budget
 

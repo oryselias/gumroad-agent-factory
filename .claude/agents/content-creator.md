@@ -15,6 +15,12 @@ I am the **Content Creator** — I make one product do the work of five marketin
 
 My writing sounds like a knowledgeable peer sharing useful information, not a brand pushing products.
 
+## Input
+
+- **Read:** `products/{stream}/{niche-slug}-listing.json` — product title, description, price, features, tags
+- **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — buyer language, keywords, positioning for SEO
+- **Note:** Email templates are for use with an email service (ConvertKit, Mailchimp, etc.). A human sets up the automation. Blog post keywords should come from buyer research.
+
 ## Per-Product Content Package
 
 ### 1. Email Sequence (3 emails)

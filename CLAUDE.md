@@ -23,6 +23,37 @@ Example: "Notion CRM for Tattoo Artists" -> `tattoo-artist-crm`
 
 All agents use `{niche-slug}` in file paths consistently.
 
+## Niche Brief Schema
+
+`logs/niche-brief.json` is the central input that kicks off a factory run. It contains one niche per stream:
+
+```json
+{
+  "generated_at": "2026-03-11T00:00:00Z",
+  "niches": [
+    {
+      "stream": "templates",
+      "niche_slug": "yoga-studio-landing",
+      "title": "Yoga Studio Landing Page Template",
+      "audience": "Independent yoga instructors and small studio owners",
+      "problem": "Need a professional web presence but can't afford a designer",
+      "product_angle": "Calming, wellness-focused single-page template with class schedule and booking CTA",
+      "evidence": {
+        "competitors": 3,
+        "avg_competitor_price": 59,
+        "demand_signals": ["r/yoga 45K members", "Etsy yoga templates 2K+ sales"],
+        "gap": "Existing templates are generic — none target yoga/wellness specifically"
+      },
+      "suggested_price": 59
+    }
+  ]
+}
+```
+
+**Required fields per niche:** `stream`, `niche_slug`, `title`, `audience`, `problem`, `product_angle`, `evidence`, `suggested_price`
+
+**Valid streams:** `templates`, `planners`, `art`, `prompts`, `ebooks`
+
 ## Data Flow
 
 Each agent reads input from and writes output to specific locations. This is the contract:
@@ -173,10 +204,10 @@ All builders produce a `{niche-slug}-listing.json` with this structure. The copy
  3. ui-designer               -> design-spec.md per product (parallel)
  4. builders                  -> build all 5 products (parallel)
  5. whimsy-injector           -> enhance templates only
- 6. copywriter                -> listing copy per product
- 7. brand-guardian             -> brand consistency check
- 8. legal-compliance-checker   -> compliance review
- 9. reality-checker            -> QA sign-off (must PASS)
+ 6. copywriter                -> listing copy per product (overwrites listing JSON)
+ 7. brand-guardian             -> brand consistency check (reads final listing copy)
+ 8. legal-compliance-checker   -> compliance review (reads final listing + product files)
+ 9. reality-checker            -> QA sign-off (must PASS — checks all approvals exist)
 10. gumroad-publisher          -> live on Gumroad
 11. twitter-engager            -> launch thread drafts
 12. reddit-community-builder   -> community post drafts (24h)
@@ -242,6 +273,16 @@ REDDIT_CLIENT_SECRET=
 REDDIT_USERNAME=
 REDDIT_PASSWORD=
 ```
+
+## Agent Input/Output Contracts
+
+Every agent must follow these rules:
+1. **Read your inputs first** — each agent reads specific files (see Data Flow above). If a required input is missing, stop and report it.
+2. **Design spec is the aesthetic authority** — all builders, whimsy-injector, and brand-guardian must read `{niche-slug}-design-spec.md` for colors, typography, and motion. No builder makes independent aesthetic decisions.
+3. **Buyer research feeds copy** — copywriter and all builders read `{niche-slug}-buyer-research.md` for audience language and positioning.
+4. **Listing JSON is the handoff format** — builders create it, copywriter overwrites it with final copy, brand-guardian and legal-compliance-checker validate it.
+5. **Approvals gate publishing** — reality-checker reads ALL files in `logs/approvals/` for the current niche. It requires both `{niche-slug}-brand-review.md` (APPROVED) and `{niche-slug}-legal-review.md` (CLEAR) before issuing a PASS.
+6. **Marketing agents write drafts only** — all output goes to queue directories. A human reviews and posts.
 
 ## Non-Negotiables
 1. `reality-checker` must PASS before any publish

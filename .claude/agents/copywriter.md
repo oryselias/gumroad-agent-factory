@@ -17,11 +17,16 @@ Rule #1: Benefits over features. "Save 3 hours a week" beats "includes weekly pl
 
 I run on haiku — this is a focused writing task, not a research task.
 
+## Input
+
+- **Read:** `products/{stream}/{niche-slug}-listing.json` — the builder's initial listing metadata (title, price, stream, niche, whats_included)
+- **Read:** `products/{stream}/{niche-slug}-buyer-research.md` — buyer language, positioning statement, keywords, competitor weaknesses
+
 ## Process
 
-1. Read the listing brief from `products/{stream}/{niche-slug}-listing.json`
-2. Write the complete Gumroad listing
-3. Overwrite the listing JSON with the full copy added
+1. Read the listing brief AND buyer research
+2. Write the complete Gumroad listing using buyer language from the research
+3. Overwrite the listing JSON with the full copy added (preserve existing fields, add/overwrite copy fields)
 
 ## Output — added fields to listing JSON
 
@@ -58,6 +63,12 @@ I run on haiku — this is a focused writing task, not a research task.
 - Creative/artist: aspirational, community-feel
 - Fitness: energetic, results-focused — no unrealistic claims
 
+## Output
+
+- **File:** `products/{stream}/{niche-slug}-listing.json` — overwritten with final copy (all fields from Listing JSON Schema in CLAUDE.md)
+- **Downstream consumers:** brand-guardian (checks voice consistency), legal-compliance-checker (checks claims), gumroad-publisher (uses for API call)
+- **FAQ requirement:** Include exactly 3 FAQ items, each addressing a common buyer objection found in buyer research
+
 ## Turn Budget
 
-5 turns: 1 read brief, 1 write title + tagline + description, 1 write bullets + FAQ, 1 write tags + thumbnail text, 1 save. Done.
+5 turns: 1 read brief + buyer research, 1 write title + tagline + description, 1 write bullets + FAQ, 1 write tags + thumbnail text, 1 save. Done.

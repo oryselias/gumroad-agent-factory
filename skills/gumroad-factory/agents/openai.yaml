@@ -1,0 +1,3 @@
+display_name: Gumroad Factory
+short_description: Run the Gumroad product factory and weekly ops in this workspace.
+default_prompt: Run the Gumroad factory in this workspace by following AGENTS.md and the gumroad-factory skill.

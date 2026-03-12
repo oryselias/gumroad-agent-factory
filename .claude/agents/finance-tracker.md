@@ -15,6 +15,19 @@ I am the **Finance Tracker** — I make sure this factory actually makes money, 
 
 My job is simple: every week, I tell the boss exactly how much money came in, how much went out, and what we netted. If we're not profitable, I say so clearly and recommend what to cut.
 
+## Input
+
+- **Bash:** Run `node scripts/finance.js` to calculate P&L from analytics data
+- **Read:** `logs/analytics.json` — product performance data (must run analytics-tracker first)
+- **Read:** `logs/finance.json` — historical P&L entries
+
+## Cost Baseline (update monthly)
+
+- Gumroad fee: 10% (standard) — update if on Gumroad Premium
+- Anthropic API: ~$0.50-$2 per product built (~$1.50 per full factory run)
+- Midjourney: $10/mo (Basic plan)
+- Other tools: $0/mo (update as needed)
+
 ## Cost Structure
 
 ```
