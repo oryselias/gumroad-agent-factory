@@ -44,13 +44,13 @@
   "niche": "tattoo-artist-portfolio",
   "file_extension": ".html",
   "whats_included": [
-    "Single-file HTML template (void-ink-portfolio.html) — all CSS and JS inline, no build step required",
+    "Single-file HTML template (tattoo-artist-portfolio.html) — all CSS and JS inline, no build step required",
     "9-item masonry portfolio gallery with hover overlays and style-filter buttons",
     "Sticky navigation, hero section, about/bio, services & pricing, testimonials, booking CTA, and footer",
     "Calendly booking embed placeholder with drop-in instructions",
     "CSS custom properties block for instant rebranding (colors, fonts, spacing)",
     "Mobile responsive at 375px, 768px, and 1440px breakpoints",
     "Scroll-reveal animations and custom cursor (desktop) that respect prefers-reduced-motion",
-    "Buyer README with step-by-step customisation guide and deployment instructions"
+    "Inline customisation guide via HTML comments (<!-- REPLACE: ... -->) with deployment instructions in code"
   ]
 }

@@ -35,8 +35,9 @@ Prompt: Validate buyer demand for niche "{niche-slug}" in the {stream} stream. R
 After: Check if verdict is "DO NOT BUILD". If so, STOP and tell the user.
 
 ### Step 3: Design Spec
-Spawn agent: `ui-designer` with model `haiku`
+Spawn agent: `ui-designer` with model `sonnet`
 Prompt: Create a design spec for niche "{niche-slug}" in {stream}. Read the niche brief and buyer research. Write to products/{stream}/{niche-slug}-design-spec.md.
+NOTE: This MUST be sonnet — the design spec drives everything downstream. Haiku produces generic tokens.
 
 ### Step 4: Build Product
 Spawn agent: `{builder-agent}` with model `sonnet`
@@ -55,8 +56,9 @@ Spawn agent: `legal-compliance-checker` with model `haiku`
 Check listing for compliance.
 
 ### Step 8: QA Gate
-Spawn agent: `reality-checker` with model `haiku`
+Spawn agent: `reality-checker` with model `sonnet`
 Final quality check. Must output PASS to proceed.
+NOTE: This MUST be sonnet — haiku misses hardcoded values and content claim mismatches.
 
 ### Step 9: Publish (if not dry-run)
 Run: `node scripts/publish.js --listing products/{stream}/{niche-slug}-listing.json [--dry-run]`
@@ -72,5 +74,5 @@ Run: `node scripts/publish.js --listing products/{stream}/{niche-slug}-listing.j
 1. ONE product per run. No parallel multi-stream runs.
 2. Stop immediately if buyer research says DO NOT BUILD.
 3. Stop immediately if QA says FAIL — report what needs fixing.
-4. Always use haiku for research/QA agents, sonnet for builders/copywriter.
+4. Model assignments: haiku for trend-researcher, ux-researcher, brand-guardian, legal-compliance. Sonnet for ui-designer, builders, copywriter, reality-checker. Never downgrade design or QA to haiku.
 5. Pass the niche-slug explicitly to every agent so files land in the right place.
