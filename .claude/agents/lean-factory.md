@@ -47,13 +47,12 @@ This is the most important step. Give full context including niche brief, buyer 
 Spawn agent: `copywriter` with model `sonnet`
 Prompt: Write listing copy for {niche-slug}. Read the listing JSON and buyer research. Overwrite the listing JSON with final copy.
 
-### Step 6: Brand Check
-Spawn agent: `brand-guardian` with model `haiku`
-Check product + listing against brand/brand-guidelines.md.
-
-### Step 7: Legal Check
-Spawn agent: `legal-compliance-checker` with model `haiku`
-Check listing for compliance.
+### Steps 6+7: Brand Check + Legal Check (PARALLEL)
+Spawn BOTH agents simultaneously in a single message with two Agent tool calls:
+- Agent: `brand-guardian` with model `haiku` — Check product + listing against brand/brand-guidelines.md.
+- Agent: `legal-compliance-checker` with model `haiku` — Check listing for compliance.
+These have zero dependency on each other. Run in parallel to save time.
+Wait for BOTH to complete before proceeding to Step 8.
 
 ### Step 8: QA Gate
 Spawn agent: `reality-checker` with model `sonnet`

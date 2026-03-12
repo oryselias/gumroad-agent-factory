@@ -28,7 +28,7 @@ All builds require:
 | 4 | template/planner/prompt/ebook-builder | **sonnet** | 15 | Build product (implement spec verbatim) |
 | 5 | copywriter | **sonnet** | 5 | Listing copy (premium positioning) |
 | 6 | brand-guardian | haiku | 4 | Brand compliance check |
-| 7 | legal-compliance | haiku | 4 | Legal/IP check |
+| 7 | legal-compliance-checker | haiku | 4 | Legal/IP check |
 | 8 | reality-checker | **sonnet** | 8 | QA gate (FAIL by default) |
 
 ## Quality Standards (Non-Negotiable)

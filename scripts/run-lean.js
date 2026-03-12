@@ -129,13 +129,14 @@ ${NICHE_OVERRIDE ? `> **Skip Step 1** — niche is pre-selected: ${NICHE_OVERRID
 - Output: Write to \`products/${STREAM}/{niche-slug}-buyer-research.md\`
 - Gate: If verdict is "DO NOT BUILD", stop the run and report why.
 
+### PHASE 2: Design + Build + Copy (use model: sonnet)
+
 **Step 3: Design Spec**
-- Agent: \`ui-designer\` | Model: **haiku** | Max turns: 5
-- Task: Create ONE design spec for the selected niche.
+- Agent: \`ui-designer\` | Model: **sonnet** | Max turns: 8
+- Task: Create ONE design spec with full design token system for the selected niche.
 - Input: Read niche brief + buyer research.
 - Output: Write to \`products/${STREAM}/{niche-slug}-design-spec.md\`
-
-### PHASE 2: Build + Copy (use model: sonnet)
+- NOTE: MUST be sonnet — design spec drives everything downstream. Haiku produces generic tokens.
 
 **Step 4: Build Product**
 - Agent: \`${config.builder}\` | Model: **sonnet** | Max turns: ${config.maxTurns}
@@ -150,26 +151,23 @@ ${NICHE_OVERRIDE ? `> **Skip Step 1** — niche is pre-selected: ${NICHE_OVERRID
 - Input: Read builder's listing JSON + buyer research.
 - Output: Overwrite \`products/${STREAM}/{niche-slug}-listing.json\` with final copy.
 
-### PHASE 3: QA + Publish (use model: haiku)
+### PHASE 3: QA + Publish
 
-**Step 6: Brand Check**
+**Steps 6+7: Brand Check + Legal Check (run in PARALLEL)**
 - Agent: \`brand-guardian\` | Model: **haiku** | Max turns: 4
-- Task: Check product + listing against brand guidelines.
-- Input: Read \`brand/brand-guidelines.md\`, product file, listing JSON, design spec.
-- Output: Write \`logs/approvals/{niche-slug}-brand-review.md\` — must contain "APPROVED".
-
-**Step 7: Legal Check**
 - Agent: \`legal-compliance-checker\` | Model: **haiku** | Max turns: 4
-- Task: Check listing for compliance issues.
-- Input: Read listing JSON + product file.
-- Output: Write \`logs/approvals/{niche-slug}-legal-review.md\` — must contain "CLEAR".
+- These two agents have zero dependency on each other. Spawn both simultaneously.
+- Brand: Read \`brand/brand-guidelines.md\`, product file, listing JSON, design spec. Write \`logs/approvals/{niche-slug}-brand-review.md\` — must contain "APPROVED".
+- Legal: Read listing JSON + product file. Write \`logs/approvals/{niche-slug}-legal-review.md\` — must contain "CLEAR".
+- Wait for BOTH to complete before proceeding to Step 8.
 
 **Step 8: QA Gate**
-- Agent: \`reality-checker\` | Model: **haiku** | Max turns: 6
+- Agent: \`reality-checker\` | Model: **sonnet** | Max turns: 8
 - Task: Final quality check — verify everything is complete and correct.
 - Input: Read ALL product files, listing JSON, brand review, legal review, published.json.
 - Output: Write \`logs/approvals/{niche-slug}-qa-verdict.md\` — must contain "PASS".
 - Gate: If FAIL, report what needs fixing. Do NOT proceed to publish.
+- NOTE: MUST be sonnet — haiku misses hardcoded values and content claim mismatches.
 
 ${DRY_RUN ? `### PUBLISH: SKIPPED (dry-run mode)
 - Run: \`node scripts/publish.js --listing products/${STREAM}/{niche-slug}-listing.json --dry-run\`
@@ -186,12 +184,12 @@ ${DRY_RUN ? `### PUBLISH: SKIPPED (dry-run mode)
 |-------|-------|-------|-----|
 | Research | trend-researcher | haiku | Web search + summarize |
 | Research | ux-researcher | haiku | Research + summarize |
-| Research | ui-designer | haiku | Structured spec from inputs |
+| Design | ui-designer | **sonnet** | Design tokens drive everything downstream |
 | Build | ${config.builder} | **sonnet** | Core product quality |
 | Build | copywriter | **sonnet** | Sales copy quality |
 | QA | brand-guardian | haiku | Checklist comparison |
-| QA | legal-compliance | haiku | Checklist comparison |
-| QA | reality-checker | haiku | File verification |
+| QA | legal-compliance-checker | haiku | Checklist comparison |
+| QA | reality-checker | **sonnet** | Adversarial QA needs strong reasoning |
 
 **Estimated token usage:** ~150K-300K tokens total per run.
 **Pro subscription:** Covers all of this within daily limits.
