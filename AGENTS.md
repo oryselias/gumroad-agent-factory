@@ -19,6 +19,8 @@ On a fresh VPS import:
 5. Run `npm run validate`
 6. Run `npm run openclaw:validate`
 7. Run `npm run openclaw:sync -- --target ~/.openclaw/agents --repo-path <repo-path-on-vps>` when you are ready to sync the hardened agent workspaces
+8. Configure memory in `openclaw.json` — add the QMD block from `openclaw/references/memory-backends.md` for free local hybrid search (recommended), or run `openclaw plugins install @supermemory/openclaw-supermemory` for cloud memory (optional, ~$20/mo)
+9. Create the `knowledge/` directory: `mkdir -p knowledge/niches knowledge/buyers knowledge/competitors knowledge/patterns` — agents will write research findings here for cross-run persistence
 
 ## Canonical Workflow
 
