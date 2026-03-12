@@ -101,6 +101,21 @@ If ANY check fails → FAIL. No partial passes. No "good enough."
 - [ ] Hero text scales down on mobile (not overflowing)
 - [ ] Touch targets are 44px minimum on mobile
 
+### Content Claim Verification (listing vs actual product)
+- [ ] Read the listing JSON `whats_included` and `feature_bullets` arrays
+- [ ] For EACH claim, verify it exists in the actual HTML:
+  - "masonry gallery" → search for masonry/gallery CSS grid in template
+  - "9-item gallery" → count actual gallery items in HTML
+  - "Calendly booking" → search for calendly embed or placeholder
+  - "scroll-reveal animations" → verify IntersectionObserver JS exists
+  - "custom cursor" → verify cursor CSS + JS exists
+  - "theme toggle" → verify toggle HTML + ThemeManager JS exists
+  - Count sections claimed vs sections that actually exist in HTML
+- [ ] **Filename in listing matches actual file** — e.g. if whats_included says "template-name.html", that must match the real filename
+- [ ] **Font names in design spec exist on Google Fonts** — flag any suspicious/invented font names
+- [ ] If listing claims "README" or "guide", verify it exists (inline comments count, but listing must say "inline" not "separate file")
+- [ ] Any numerical claim (e.g. "9 items", "5 sections") must be countable in the HTML
+
 ### Code Cleanliness
 - [ ] No `console.log` statements
 - [ ] No commented-out dead code (placeholder comments like `<!-- REPLACE -->` are fine)
@@ -166,6 +181,9 @@ Count the applicable checks. Calculate pass rate.
 - Interactive elements without hover states: [count] (must be 0 for PASS)
 - Theme toggle: [present/missing]
 - Reduced motion: [present/missing]
+- Content claims verified: [X/Y claims match actual product]
+- Filename in listing: [matches/mismatches actual file]
+- Fonts verified: [all valid / FLAGGED: font-name not found on Google Fonts]
 
 ### Issues Found (with line numbers)
 1. [CRITICAL] Line XX: hardcoded `color: #333` — must use var(--text-primary)

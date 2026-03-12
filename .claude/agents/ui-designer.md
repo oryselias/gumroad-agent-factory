@@ -261,6 +261,22 @@ The spec MUST include ALL of the following sections. Incomplete specs produce am
 [One specific thing that elevates this above every competitor template in this niche. Be concrete — not "great typography" but "hero section uses a split-reveal animation where the image slides in from the right while the headline types itself character by character."]
 ```
 
+## Font Validation (CRITICAL)
+
+Before specifying ANY font, you MUST verify it exists on Google Fonts. Use ONLY fonts from this verified list of popular Google Fonts, or fonts you are 100% certain exist:
+
+**Safe display fonts:** Playfair Display, Cormorant Garamond, Libre Baskerville, Merriweather, Lora, Crimson Text, EB Garamond, Bitter, Vollkorn, Noto Serif, Source Serif Pro, DM Serif Display, Bodoni Moda, Fraunces, Instrument Serif
+
+**Safe body fonts:** DM Sans, Inter, Jost, Work Sans, Outfit, Plus Jakarta Sans, Nunito Sans, Source Sans Pro, Open Sans, Lato, Poppins, Montserrat, Rubik, Manrope, Space Grotesk
+
+**Safe mono fonts:** JetBrains Mono, Fira Code, Source Code Pro, IBM Plex Mono, Space Mono
+
+**Rules:**
+- NEVER invent font names or guess if a font exists
+- If you want a font not on this list, note it as "VERIFY: [font name]" and use a safe fallback
+- The builder will use the Google Fonts API URL — a non-existent font silently falls back to browser default, which looks broken
+- When in doubt, pick from the safe list above
+
 ## Design Principles
 
 - Never specify Inter, Roboto, Arial, or system fonts as primary choices
