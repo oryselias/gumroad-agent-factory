@@ -97,6 +97,12 @@
       word.style.transitionDelay = `${150 + i * 80}ms`;
     });
 
+    // Stagger reveal-fade elements in hero
+    const fadeEls = hero.querySelectorAll('.reveal-fade');
+    fadeEls.forEach((el, i) => {
+      el.style.transitionDelay = `${400 + i * 150}ms`;
+    });
+
     // Trigger after a brief delay
     requestAnimationFrame(() => {
       setTimeout(() => {
@@ -154,14 +160,12 @@
             function update(now) {
               const elapsed = now - start;
               const progress = Math.min(elapsed / duration, 1);
-              // Ease-out
               const eased = 1 - Math.pow(1 - progress, 3);
               el.textContent = Math.round(eased * target).toLocaleString();
 
               if (progress < 1) {
                 requestAnimationFrame(update);
               } else {
-                // Add + suffix for large numbers
                 if (target >= 100) {
                   el.textContent = target.toLocaleString() + '+';
                 }
@@ -193,84 +197,23 @@
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
-        // Filter cards
-        cards.forEach(card => {
+        // Filter cards with animation
+        cards.forEach((card, i) => {
           const type = card.getAttribute('data-class');
           if (filter === 'all' || type === filter) {
             card.classList.remove('hidden');
             card.style.opacity = '0';
             card.style.transform = 'translateY(12px)';
-            requestAnimationFrame(() => {
+            setTimeout(() => {
               card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
               card.style.opacity = '1';
               card.style.transform = 'translateY(0)';
-            });
+            }, i * 50);
           } else {
             card.classList.add('hidden');
           }
         });
       });
-    });
-  }
-
-  // ── CUSTOM CURSOR ─────────────────────────
-  function initCustomCursor() {
-    // Skip on touch devices
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const dot = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-    if (!dot || !ring) return;
-
-    let mouseX = 0, mouseY = 0;
-    let ringX = 0, ringY = 0;
-
-    // Hide default cursor
-    document.body.style.cursor = 'none';
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      // Dot follows instantly
-      dot.style.left = mouseX + 'px';
-      dot.style.top = mouseY + 'px';
-    });
-
-    // Ring follows with lag via lerp
-    function animateRing() {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      ring.style.left = ringX + 'px';
-      ring.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
-    // Expand on interactive elements
-    const interactives = 'a, button, input, select, textarea, .class-card, .instructor-card, .testimonial-card, .pricing-card, .stat-card, .social-icon, .filter-btn';
-
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(interactives)) {
-        document.querySelector('.custom-cursor').classList.add('cursor-hover');
-      }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactives)) {
-        document.querySelector('.custom-cursor').classList.remove('cursor-hover');
-      }
-    });
-
-    // Hide cursor when leaving window
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-
-    document.addEventListener('mouseenter', () => {
-      dot.style.opacity = '0.9';
-      ring.style.opacity = '0.45';
     });
   }
 
@@ -298,7 +241,7 @@
       e.preventDefault();
       const submitBtn = form.querySelector('.form-submit');
       const origText = submitBtn.textContent;
-      submitBtn.textContent = 'Thank you! ✨';
+      submitBtn.textContent = 'Thank you!';
       submitBtn.style.background = 'var(--color-success)';
       submitBtn.disabled = true;
 
@@ -311,6 +254,21 @@
     });
   }
 
+  // ── HEADER SCROLL STATE ───────────────────
+  function initHeaderScroll() {
+    const header = document.getElementById('site-header');
+    if (!header) return;
+
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 100) {
+        header.style.borderBottomColor = 'var(--border-subtle)';
+      }
+      lastY = y;
+    }, { passive: true });
+  }
+
   // ── INIT ALL ──────────────────────────────
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -319,9 +277,9 @@
     initScrollReveal();
     initCountUp();
     initClassFilter();
-    initCustomCursor();
     initSmoothScroll();
     initForm();
+    initHeaderScroll();
 
     // Recalculate slider positions on resize
     window.addEventListener('resize', () => {
